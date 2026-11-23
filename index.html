@@ -3,14 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PediMed Urgência Pediátrica, ULS Leziria EPE — Guia de Administração Terapêutica & CIAV</title>
+    <title>PediMed - Guia de Preparação e Administração de Terapêutica Injetável & Intoxicações. Urgência Pediátrica da Unidade Local de Saúde da Lezíria, E.P.E.</title>
+    <meta name="theme-color" content="#0c4a6e">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="PediMed">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
-        tailwind.config = {
+        // Guard: if the Tailwind CDN is unreachable (offline, first use) the app logic must still run
+        if (window.tailwind) tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
@@ -44,26 +51,35 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none">PediMed UP</h1>
+                            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none">PediMed</h1>
                             <span class="text-[10px] font-bold uppercase tracking-wider bg-clinical-700 text-clinical-100 px-1.5 py-0.5 rounded">Protótipo</span>
                         </div>
-                        <p class="text-[11px] sm:text-xs text-clinical-200 mt-0.5">Guia de Preparação e Administração Terapêutica & CIAV</p>
+                        <p class="text-[11px] sm:text-xs text-white font-semibold mt-0.5 leading-snug">Guia de Preparação e Administração de Terapêutica Injetável &amp; Intoxicações</p>
+                        <p class="text-[10px] sm:text-[11px] text-clinical-200 leading-snug">Urgência Pediátrica da Unidade Local de Saúde da Lezíria, E.P.E.</p>
                     </div>
                 </div>
-                <a href="tel:800250250" class="flex items-center gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-xs sm:text-sm px-3 py-2.5 rounded-xl shadow-sm transition-all shrink-0 border border-red-400/40">
-                    <i class="fa-solid fa-phone-volume animate-pulse"></i>
-                    <div class="text-left leading-tight">
-                        <span class="block text-[10px] font-medium uppercase text-red-100">Urgência Tóxica</span>
-                        <span>CIAV: 800 250 250</span>
-                    </div>
-                </a>
+                <div class="flex flex-col gap-1 shrink-0">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-red-200 text-center leading-none"><i class="fa-solid fa-phone-volume animate-pulse mr-1"></i>CIAV — ligar para um dos dois</span>
+                    <a href="tel:800250250" class="flex items-center justify-between gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-xs sm:text-sm px-2.5 py-1.5 rounded-lg shadow-sm transition-all border border-red-400/40">
+                        <span class="text-[10px] font-medium uppercase text-red-100">CIAV</span>
+                        <span>800 250 250</span>
+                    </a>
+                    <a href="tel:2030" class="flex items-center justify-between gap-2 bg-red-800 hover:bg-red-900 active:bg-red-950 text-white font-bold text-xs sm:text-sm px-2.5 py-1.5 rounded-lg shadow-sm transition-all border border-red-400/40">
+                        <span class="text-[10px] font-medium uppercase text-red-100">Interno</span>
+                        <span>2030</span>
+                    </a>
+                </div>
             </div>
         </div>
         <div class="bg-clinical-950/80 border-t border-clinical-800 px-3 py-1.5 text-center">
             <p class="text-[11px] text-clinical-200 max-w-4xl mx-auto flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-circle-info text-amber-400"></i>
-                <span>Ferramenta de apoio de enfermagem. Não substitui a prescrição médica nem o contacto com o CIAV.</span>
+                <span>Ferramenta de apoio de enfermagem. Não substitui a prescrição médica nem o contacto com o CIAV (800 250 250 ou interno 2030).</span>
             </p>
+        </div>
+        <div id="demo-banner" class="hidden bg-amber-400 text-slate-950 text-center text-xs font-extrabold py-1.5 px-3">
+            <i class="fa-solid fa-graduation-cap mr-1"></i>MODO DEMONSTRAÇÃO — dados fictícios, não usar em doentes reais
+            <button type="button" onclick="toggleDemoMode()" class="ml-2 underline">Sair</button>
         </div>
         <nav class="bg-white border-b border-slate-200 text-slate-700">
             <div class="max-w-4xl mx-auto grid grid-cols-2">
@@ -102,7 +118,7 @@
                 <div class="col-span-6 sm:col-span-7">
                     <label for="patient-age" class="block text-[11px] font-semibold text-slate-600 mb-1">Idade</label>
                     <div class="flex gap-1.5">
-                        <input type="number" id="patient-age" min="0" max="18" placeholder="Ex: 3" oninput="handlePatientChange()"
+                        <input type="number" id="patient-age" min="0" max="216" placeholder="Ex: 3" oninput="handlePatientChange()"
                             class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-clinical-600 focus:bg-white transition-all">
                         <select id="patient-age-unit" onchange="handlePatientChange()"
                             class="bg-slate-100 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-clinical-600">
@@ -143,6 +159,7 @@
                     </button>
                 </div>
             </div>
+            <p id="sync-status" class="text-[11px] px-1 text-slate-400"></p>
             <div id="meds-container" class="space-y-3.5"></div>
         </div>
 
@@ -156,21 +173,15 @@
                             <p class="text-[11px] text-slate-300">Sincronizado com o peso e idade da criança no topo</p>
                         </div>
                     </div>
-                    <button type="button" onclick="loadParacetamolExample()" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-clinical-200 px-2.5 py-1.5 rounded-lg border border-slate-700 transition-colors shrink-0">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Exemplo 25kg
+                    <button type="button" onclick="toggleDemoMode()" title="Preenche dados fictícios para formação" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-clinical-200 px-2.5 py-1.5 rounded-lg border border-slate-700 transition-colors shrink-0">
+                        <i class="fa-solid fa-graduation-cap mr-1"></i><span id="demo-btn-label">Modo demonstração</span>
                     </button>
                 </div>
                 <div class="p-4 space-y-3.5">
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                         <div class="sm:col-span-5">
                             <label for="ciav-toxin-select" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Medicamento / Produto</label>
-                            <select id="ciav-toxin-select" onchange="handleCiavInputChange()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white">
-                                <option value="paracetamol">Paracetamol</option>
-                                <option value="ibuprofeno">Ibuprofeno (AINEs)</option>
-                                <option value="ferro">Ferro Elementar (Suplementos)</option>
-                                <option value="benzodiazepinas">Benzodiazepinas (Diazepam/Lorazepam)</option>
-                                <option value="lixivia">Lixívia Doméstica / Cáustico Ligeiro</option>
-                            </select>
+                            <select id="ciav-toxin-select" onchange="handleCiavInputChange()" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white"></select>
                         </div>
                         <div class="sm:col-span-4">
                             <label for="ciav-amount" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Quantidade Total</label>
@@ -192,13 +203,33 @@
                             </select>
                         </div>
                     </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div id="ciav-conc-wrap" class="hidden sm:col-span-5">
+                            <label for="ciav-conc" id="ciav-conc-label" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Concentração (mg/mL)</label>
+                            <div class="flex gap-1.5">
+                                <input type="number" id="ciav-conc" step="any" min="0" placeholder="Ver rótulo" oninput="handleCiavInputChange()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white">
+                                <div id="ciav-conc-presets" class="flex gap-1"></div>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-7">
+                            <label for="ciav-time" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Hora da ingestão / exposição</label>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <input type="time" id="ciav-time" oninput="handleCiavInputChange()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white">
+                                <button type="button" onclick="setIngestionNow()" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 px-2.5 py-2 rounded-xl">Agora</button>
+                                <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="ciav-time-unknown" onchange="handleCiavInputChange()" class="rounded text-red-600"> Hora desconhecida
+                                </label>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-1">Se a hora for posterior à atual, assume-se que foi ontem.</p>
+                        </div>
+                    </div>
                     <div id="ciav-evaluation-result"></div>
                 </div>
             </div>
 
             <details class="bg-red-50/80 border border-red-200 rounded-2xl p-3.5 shadow-sm">
                 <summary class="text-xs font-extrabold uppercase tracking-wider text-red-900 cursor-pointer flex items-center justify-between">
-                    <span><i class="fa-solid fa-list-check mr-1.5"></i>Checklist CIAV (800 250 250 ou 2030) — Dados a reunir antes de telefonar</span>
+                    <span><i class="fa-solid fa-list-check mr-1.5"></i>Checklist CIAV (800 250 250 ou interno 2030) — Dados a reunir antes de telefonar</span>
                     <i class="fa-solid fa-chevron-down text-red-700"></i>
                 </summary>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs mt-3 pt-2.5 border-t border-red-200/70">
@@ -218,17 +249,45 @@
                 </div>
                 <div id="toxins-container" class="space-y-3.5"></div>
             </div>
+
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500"><i class="fa-solid fa-kit-medical text-emerald-600 mr-1"></i>Antídotos — Referência Rápida</h3>
+                    <input type="text" id="antidote-search" placeholder="Filtrar antídoto ou tóxico..." oninput="renderAntidotes()" class="w-44 sm:w-56 px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <p class="text-[11px] text-slate-500 px-1">Doses calculadas automaticamente com o peso introduzido no topo. Administração sempre mediante prescrição médica e, idealmente, após contacto com o CIAV.</p>
+                <div id="antidotes-container" class="space-y-3"></div>
+            </div>
         </div>
     </main>
 
     <footer class="max-w-4xl w-full mx-auto px-3 sm:px-6 pt-6 mt-auto">
         <div class="border-t border-slate-200 pt-3 text-center text-[11px] text-slate-500">
-            <p><strong>PediMed UP</strong> — Ferramenta de apoio à preparação e vigilância de enfermagem em urgência pediátrica. Não substitui o julgamento clínico, a prescrição médica nem o contacto com o CIAV (800 250 250).</p>
+            <p id="validation-line" class="mb-1.5"></p>
+            <p><strong>PediMed</strong> · Urgência Pediátrica da Unidade Local de Saúde da Lezíria, E.P.E. — Ferramenta de apoio à preparação e vigilância de enfermagem em urgência pediátrica. Não substitui o julgamento clínico, a prescrição médica nem o contacto com o CIAV (800 250 250 ou interno 2030).</p>
         </div>
     </footer>
 
     <script>
         const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRzNiDlnj79MLz5ZM_sYxfDLSOqKE7fxGGchjy7Dbp2NcneeV7BieedStx-c2Np3V-ebiQeNJT9i8QG/pub?gid=0&single=true&output=csv";
+        // ===== Traceability — fill in after the content is validated (pharmacy / service director) =====
+        const APP_VERSION = '1.1.0';
+        const VALIDATED_BY = '';      // e.g. 'Enf.ª Chefe X / Serviços Farmacêuticos'
+        const VALIDATION_DATE = '';   // e.g. '2026-12-01'
+        const NEXT_REVIEW_DATE = '';  // e.g. '2027-12-01'
+
+        // Footer line with version and validation status (red while not validated)
+        function renderValidationLine() {
+            const el = document.getElementById('validation-line');
+            if (!el) return;
+            const validated = VALIDATED_BY && VALIDATION_DATE;
+            el.className = `mb-1.5 font-semibold ${validated ? 'text-slate-600' : 'text-red-700'}`;
+            el.innerHTML = `Versão ${APP_VERSION} · ` + (validated
+                ? `Conteúdo validado por ${escapeHtml(VALIDATED_BY)} em ${escapeHtml(VALIDATION_DATE)}${NEXT_REVIEW_DATE ? ` · Próxima revisão: ${escapeHtml(NEXT_REVIEW_DATE)}` : ''}`
+                : '<i class="fa-solid fa-triangle-exclamation mr-1"></i>Conteúdo AINDA NÃO VALIDADO pelo serviço — uso apenas em teste.');
+        }
+
+        const CACHE_KEY = 'pedimed_meds_csv_v1';
         let MEDICATIONS = [];
 
         function parseCSV(text) {
@@ -263,34 +322,63 @@
             return rows;
         }
 
-        function extractConcentrationMgMl(concText) {
-            if (!concText) return null;
-            const clean = concText.toLowerCase().replace(',', '.');
-            const mgPerMlMatch = clean.match(/(\d+(?:\.\d+)?)\s*mg\s*\/\s*(\d+(?:\.\d+)?)?\s*ml/);
-            if (mgPerMlMatch) {
-                const mg = parseFloat(mgPerMlMatch[1]);
-                const ml = mgPerMlMatch[2] ? parseFloat(mgPerMlMatch[2]) : 1;
-                return ml > 0 ? mg / ml : null;
-            }
-            return null;
+        // Escape text coming from the spreadsheet before inserting it into the page (avoids broken layout / injected HTML)
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
+        // Extract concentration in mg/mL from text such as "500 mg/5 ml", "1 g/10 mL", "50 mcg/ml" or "4,5 mg/ml"
+        function extractConcentrationMgMl(concText) {
+            if (!concText) return null;
+            const clean = concText.toLowerCase().replace(/,/g, '.').replace(/µg|μg/g, 'mcg');
+            const match = clean.match(/(\d+(?:\.\d+)?)\s*(mg|g|mcg)\s*\/\s*(\d+(?:\.\d+)?)?\s*ml/);
+            if (!match) return null;
+            const amount = parseFloat(match[1]);
+            const factor = { mg: 1, g: 1000, mcg: 0.001 }[match[2]];
+            const ml = match[3] ? parseFloat(match[3]) : 1;
+            return ml > 0 ? (amount * factor) / ml : null;
+        }
+
+        // Detect administration routes using whole-word matching (previous 'im ' check matched words like "assim ", "fim ")
         function detectRoutes(fullText) {
-            const t = fullText.toLowerCase();
+            const t = ` ${fullText.toLowerCase()} `;
             const routes = [];
             const badges = [];
-            if (t.includes('perfusão') || t.includes('perfusao')) { routes.push('IV_PERFUSAO'); badges.push('I.V. Perfusão'); }
-            if (t.includes('i.v. direta') || t.includes('iv direta') || t.includes('bólus') || t.includes('bolus') || t.includes('lenta')) { routes.push('IV_LENTA'); badges.push('I.V. Direta / Lenta'); }
-            if (t.includes('i.m.') || t.includes('im ') || t.includes('intramuscular')) { routes.push('IM'); badges.push('I.M.'); }
+            if (/perfus[ãa]o/.test(t)) { routes.push('IV_PERFUSAO'); badges.push('I.V. Perfusão'); }
+            if (/i\.?v\.?\s*direta|b[óo]lus|\blenta\b/.test(t)) { routes.push('IV_LENTA'); badges.push('I.V. Direta / Lenta'); }
+            if (/(^|[\s(\/,;])i\.?m\.?(?=[\s)\/,;.:]|$)|intramuscular/.test(t)) { routes.push('IM'); badges.push('I.M.'); }
             if (badges.length === 0) badges.push('Parentérica');
             return { routes, badges };
         }
 
+        // Concentration in UI/mL (e.g. "5000 UI/ml", "25.000 U.I./5 mL") — returns UI per mL or null
+        function extractConcentrationUiMl(concText) {
+            if (!concText) return null;
+            const clean = concText.toLowerCase().replace(/(\d)\.(\d{3})/g, '$1$2').replace(/,/g, '.').replace(/u\.?\s?i\.?/g, 'ui');
+            const match = clean.match(/(\d+(?:\.\d+)?)\s*ui\s*\/\s*(\d+(?:\.\d+)?)?\s*ml/);
+            if (!match) return null;
+            const ml = match[2] ? parseFloat(match[2]) : 1;
+            return ml > 0 ? parseFloat(match[1]) / ml : null;
+        }
+
+        // Parse an optional numeric cell (accepts decimal comma); null if empty/invalid
+        function parseNumberCell(v) {
+            if (!v) return null;
+            const n = parseFloat(String(v).replace(',', '.').replace(/[^\d.]/g, ''));
+            return isFinite(n) && n > 0 ? n : null;
+        }
+
+        // Sheet columns: A nome | B marca | C concentração | D reconstituição | E diluição | F tempo | G estabilidade | H observações
+        //                I dose máx. por kg (opcional) | J dose máx. absoluta por toma (opcional) — ambas na unidade da apresentação (mg ou UI)
         function mapSheetRowToMedication(row, index) {
-            const [nome, marca, concentracao, reconstituicao, diluicao, tempoAdmin, estabilidade, observacoes] = row;
+            const [nome, marca, concentracao, reconstituicao, diluicao, tempoAdmin, estabilidade, observacoes, doseMaxKg, doseMaxAbs] = row.map(cell => cell ? escapeHtml(cell) : cell);
             const id = `med-${index}-${(nome || '').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
             const brandList = marca ? marca.split('/').map(b => b.trim()).filter(Boolean) : ['Genérico'];
             const concMgMl = extractConcentrationMgMl(concentracao);
+            const concUiMl = concMgMl ? null : extractConcentrationUiMl(concentracao);
+            const baseUnit = concUiMl ? 'UI' : 'mg';
             const combinedText = `${reconstituicao || ''} ${diluicao || ''} ${tempoAdmin || ''}`;
             const { routes, badges } = detectRoutes(combinedText);
 
@@ -305,6 +393,10 @@
                 brandNames: brandList,
                 presentation: concentracao || 'Ver apresentação',
                 concentrationMgMl: concMgMl,
+                concentrationUiMl: concUiMl,
+                baseUnit,
+                maxPerKg: parseNumberCell(doseMaxKg),
+                maxAbs: parseNumberCell(doseMaxAbs),
                 routes,
                 routeBadges: badges,
                 criticalAlert,
@@ -321,7 +413,7 @@
                     'Monitorizar sinais vitais e reações de hipersensibilidade durante a administração.'
                 ],
                 adminHelper: {
-                    referenceNote: `Apresentação: ${concentracao || '—'}${concMgMl ? ` (${concMgMl} mg/ml)` : ''}. Validar dose prescrita pelo médico.`,
+                    referenceNote: `Apresentação: ${concentracao || '—'}${concMgMl ? ` (${fmt(concMgMl, 3)} mg/mL)` : concUiMl ? ` (${fmt(concUiMl, 0)} UI/mL)` : ''}.${parseNumberCell(doseMaxKg) ? ` Dose máx.: ${fmt(parseNumberCell(doseMaxKg), 3)} ${baseUnit}/kg.` : ''}${parseNumberCell(doseMaxAbs) ? ` Máx. absoluto: ${fmt(parseNumberCell(doseMaxAbs), 3)} ${baseUnit}.` : ''} Validar dose prescrita pelo médico.`,
                     evaluatePrescription: () => ({
                         dilutionText: diluicao || 'Conforme protocolo do serviço',
                         timeText: tempoAdmin || 'Conforme protocolo',
@@ -345,17 +437,18 @@
                 const response = await fetch(url);
                 if (!response.ok) throw new Error('Erro HTTP ' + response.status);
                 const csvText = await response.text();
-                const rows = parseCSV(csvText);
-
-                MEDICATIONS = rows.slice(1)
-                    .filter(r => r[0] && r[0].trim() !== '')
-                    .map((row, idx) => mapSheetRowToMedication(row, idx));
-
-                if (MEDICATIONS.length > 0 && Object.keys(state.expandedMeds).length === 0) {
-                    state.expandedMeds[MEDICATIONS[0].id] = true;
-                }
-                renderMeds();
+                applyCsvText(csvText);
+                // Keep the last good copy so the guide still works if the hospital network blocks Google
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify({ csv: csvText, savedAt: Date.now() })); } catch (e) {}
+                setSyncStatus(`Dados atualizados: ${new Date().toLocaleString('pt-PT')}`, false);
             } catch (error) {
+                let cached = null;
+                try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+                if (cached && cached.csv) {
+                    applyCsvText(cached.csv);
+                    setSyncStatus(`Sem ligação — a mostrar cópia guardada de ${new Date(cached.savedAt).toLocaleString('pt-PT')}`, true);
+                    return;
+                }
                 container.innerHTML = `
                     <div class="bg-red-50 border border-red-300 rounded-2xl p-5 text-xs text-red-900 space-y-1.5">
                         <p class="font-extrabold text-sm"><i class="fa-solid fa-circle-exclamation mr-1.5"></i>Não foi possível carregar os dados do Google Sheets</p>
@@ -365,105 +458,559 @@
             }
         }
 
+        // Parse CSV text into MEDICATIONS and render
+        function applyCsvText(csvText) {
+            const rows = parseCSV(csvText);
+            MEDICATIONS = rows.slice(1)
+                .filter(r => r[0] && r[0].trim() !== '')
+                .map((row, idx) => mapSheetRowToMedication(row, idx));
+            if (MEDICATIONS.length > 0 && Object.keys(state.expandedMeds).length === 0) {
+                state.expandedMeds[MEDICATIONS[0].id] = true;
+            }
+            renderMeds();
+        }
+
+        // Show when the data was last synced (warning style if using the offline copy)
+        function setSyncStatus(text, isWarning) {
+            const el = document.getElementById('sync-status');
+            if (!el) return;
+            el.textContent = text;
+            el.className = `text-[11px] px-1 ${isWarning ? 'text-amber-700 font-semibold' : 'text-slate-400'}`;
+        }
+
+        // Number formatting in pt-PT (decimal comma)
+        function fmt(n, digits = 2) {
+            return Number(n).toLocaleString('pt-PT', { maximumFractionDigits: digits });
+        }
+
+        // Child's age in years from the patient fields (null if not filled)
+        function getAgeYears() {
+            if (state.ageValue === null) return null;
+            return state.ageUnit === 'meses' ? state.ageValue / 12 : state.ageValue;
+        }
+
+        // Antidote reference data; calc(weightKg, ageYears) returns weight-based dose lines
+        const ANTIDOTES = [
+            {
+                id: 'nac',
+                name: 'N-Acetilcisteína (NAC) I.V.',
+                brand: 'Fluimucil® Antídoto',
+                presentation: '200 mg/mL (ampola 5 g/25 mL)',
+                targets: 'Paracetamol',
+                indication: 'Paracetamol sérico acima da linha de tratamento do nomograma (colheita ≥ 4h). Iniciar sem aguardar resultado se dose ≥ limiar tóxico com hora desconhecida, apresentação > 8h após ingestão ou sinais de lesão hepática.',
+                doseRule: 'Regime 21h (3 sacos): 150 mg/kg em 1h → 50 mg/kg em 4h → 100 mg/kg em 16h. Peso máx. de cálculo: 110 kg. Diluir em G5% (ou SF 0,9%).',
+                calc: (w) => {
+                    const wc = Math.min(w, 110);
+                    const vols = w < 20 ? [3 * w, 7 * w, 14 * w] : w <= 40 ? [100, 250, 500] : [200, 500, 1000];
+                    const bags = [
+                        { n: 1, mgKg: 150, h: 1, vol: vols[0] },
+                        { n: 2, mgKg: 50, h: 4, vol: vols[1] },
+                        { n: 3, mgKg: 100, h: 16, vol: vols[2] }
+                    ];
+                    return bags.map(b => {
+                        const mg = b.mgKg * wc;
+                        return `<strong>Saco ${b.n}:</strong> ${fmt(mg, 0)} mg (= ${fmt(mg / 200, 1)} mL de NAC) — volume final ${fmt(b.vol, 0)} mL — em ${b.h}h (<strong>${fmt(b.vol / b.h, 1)} mL/h</strong>)`;
+                    });
+                },
+                cautions: [
+                    'O volume final inclui o volume de NAC.',
+                    'Reações anafilactoides (rubor, urticária, broncospasmo), sobretudo no 1.º saco: suspender, tratar e retomar a ritmo mais lento, conforme indicação médica.',
+                    'Crianças pequenas: vigiar balanço hídrico e natrémia.',
+                    'Existem regimes alternativos (2 sacos/20h; SNAP 12h): seguir o protocolo do serviço.'
+                ]
+            },
+            {
+                id: 'deferoxamina',
+                name: 'Deferoxamina',
+                brand: 'Desferal®',
+                presentation: 'Frasco 500 mg pó. Reconstituir com 5 mL água p.p.i. (= 100 mg/mL); diluir em SF 0,9% ou G5%.',
+                targets: 'Ferro',
+                indication: 'Ferro sérico > 500 mcg/dL (≈ 90 µmol/L) às 4–6h, ou sinais sistémicos (choque, acidose metabólica, letargia, vómitos/diarreia persistentes).',
+                doseRule: 'Perfusão contínua 15 mg/kg/h. Máx. 80 mg/kg/24h (não exceder 6 g/24h), salvo indicação do CIAV.',
+                calc: (w) => [
+                    `Ritmo: <strong>${fmt(15 * w, 0)} mg/h</strong> (= ${fmt(0.15 * w, 2)} mL/h da solução reconstituída a 100 mg/mL, antes de diluir)`,
+                    `Dose máxima em 24h: ${fmt(Math.min(80 * w, 6000), 0)} mg`
+                ],
+                cautions: [
+                    'Ritmo rápido → hipotensão, rubor, choque: não exceder o ritmo prescrito.',
+                    'Urina cor "vinho rosé" indica quelação de ferro (esperado).',
+                    'Não manter > 24h sem indicação do CIAV (risco de lesão pulmonar).',
+                    'Carvão ativado não é eficaz no ferro.'
+                ]
+            },
+            {
+                id: 'flumazenilo',
+                name: 'Flumazenilo',
+                brand: 'Anexate®',
+                presentation: '0,1 mg/mL (ampola 0,5 mg/5 mL)',
+                targets: 'Benzodiazepinas',
+                indication: 'Depressão respiratória ou coma por ingestão ISOLADA de benzodiazepina, em criança sem uso crónico de BZD e sem epilepsia. Na maioria dos casos basta suporte (via aérea, O2).',
+                doseRule: '0,01 mg/kg (máx. 0,2 mg) I.V. em 15 s; repetir de 60 em 60 s se necessário até dose cumulativa máx. de 0,05 mg/kg ou 1 mg (o que for menor).',
+                calc: (w) => {
+                    const dose = Math.min(0.01 * w, 0.2);
+                    const maxCum = Math.min(0.05 * w, 1);
+                    return [
+                        `Dose: <strong>${fmt(dose, 3)} mg</strong> (= ${fmt(dose / 0.1, 2)} mL a 0,1 mg/mL)`,
+                        `Dose cumulativa máxima: ${fmt(maxCum, 3)} mg`
+                    ];
+                },
+                cautions: [
+                    'CONTRAINDICADO se co-ingestão de tricíclicos/pró-convulsivantes, epilepsia, uso crónico de BZD ou QRS alargado (risco de convulsões e arritmias).',
+                    'Semivida curta: re-sedação possível ~1–2h após; manter vigilância e oximetria.'
+                ]
+            },
+            {
+                id: 'naloxona',
+                name: 'Naloxona',
+                brand: 'Naloxona (genérico)',
+                presentation: '0,4 mg/mL',
+                targets: 'Opioides (codeína, tramadol, morfina, metadona, fentanilo)',
+                indication: 'Depressão respiratória e/ou do estado de consciência com suspeita de opioide (miose, bradipneia).',
+                doseRule: 'Reversão completa (intoxicação): 0,1 mg/kg (máx. 2 mg) I.V./I.O./I.M., repetir a cada 2–3 min. Depressão iatrogénica: 0,001–0,01 mg/kg, titulável.',
+                calc: (w) => {
+                    const dose = Math.min(0.1 * w, 2);
+                    return [
+                        `Reversão completa: <strong>${fmt(dose, 2)} mg</strong> (= ${fmt(dose / 0.4, 2)} mL a 0,4 mg/mL)`,
+                        `Depressão iatrogénica: ${fmt(0.001 * w, 3)}–${fmt(Math.min(0.01 * w, 0.4), 3)} mg por toma`
+                    ];
+                },
+                cautions: [
+                    'Duração de ação mais curta que muitos opioides: vigiar ≥ 4–6h após a última dose (mais se metadona/libertação prolongada).',
+                    'Se necessárias doses repetidas: perfusão (≈ 2/3 da dose eficaz por hora), conforme prescrição.'
+                ]
+            },
+            {
+                id: 'carvao',
+                name: 'Carvão Ativado',
+                brand: 'Carvão ativado (pó/suspensão oral)',
+                presentation: 'Suspensão oral / pó para suspensão',
+                targets: 'Descontaminação GI (substâncias adsorvíveis)',
+                indication: 'Ingestão potencialmente tóxica de substância adsorvível, idealmente < 1h, em criança alerta ou com via aérea protegida.',
+                doseRule: '1 g/kg (máx. 50 g) P.O. ou por SNG.',
+                calc: (w) => [`Dose: <strong>${fmt(Math.min(w, 50), 1)} g</strong>`],
+                cautions: [
+                    'NÃO usar em: cáusticos, hidrocarbonetos, álcoois, ferro, lítio, metais; consciência diminuída sem via aérea protegida; íleo/obstrução.',
+                    'Paracetamol líquido em < 6 anos: absorção rápida, benefício questionável — validar com CIAV.'
+                ]
+            },
+            {
+                id: 'glicose',
+                name: 'Glicose 10% I.V.',
+                brand: 'Glicose 10%',
+                presentation: '100 mg/mL',
+                targets: 'Hipoglicemia (sulfonilureias, insulina, β-bloqueantes, álcool)',
+                indication: 'Glicemia baixa ou sintomas de hipoglicemia no contexto de intoxicação.',
+                doseRule: '2–5 mL/kg (0,2–0,5 g/kg) I.V.; repetir conforme glicemia e manter perfusão.',
+                calc: (w) => [`Bólus: <strong>${fmt(Math.min(2 * w, 250), 0)}–${fmt(Math.min(5 * w, 250), 0)} mL</strong> de G10%`],
+                cautions: [
+                    'Sulfonilureias: hipoglicemia pode ser tardia e recorrente (vigiar ≥ 12–24h); considerar octreotido (decisão médica/CIAV).',
+                    'Avaliar glicemia capilar frequentemente.'
+                ]
+            },
+            {
+                id: 'biperideno',
+                name: 'Biperideno',
+                brand: 'Akineton®',
+                presentation: '5 mg/mL (ampola 1 mL)',
+                targets: 'Distonia aguda (metoclopramida, haloperidol, antipsicóticos)',
+                indication: 'Reação distónica aguda / extrapiramidal (crise oculogira, torcicolo, trismo, protrusão da língua).',
+                doseRule: '0,04–0,1 mg/kg I.M. ou I.V. lenta. Por idade: < 1 ano 1 mg; 1–6 anos 2 mg; até 10 anos 3 mg. Pode repetir após 30 min (máx. 5 mg).',
+                calc: (w, ageY) => {
+                    const lines = [`Por peso: ${fmt(0.04 * w, 2)}–${fmt(Math.min(0.1 * w, 5), 2)} mg`];
+                    if (ageY !== null) {
+                        const byAge = ageY < 1 ? 1 : ageY < 6 ? 2 : ageY <= 10 ? 3 : null;
+                        if (byAge) lines.push(`Por idade: <strong>${byAge} mg</strong> (= ${fmt(byAge / 5, 2)} mL a 5 mg/mL)`);
+                    }
+                    return lines;
+                },
+                cautions: [
+                    'A dose por peso e a dose por idade (RCM) nem sempre coincidem: confirmar a dose com o médico.',
+                    'Efeitos anticolinérgicos: taquicardia, boca seca, retenção urinária, agitação.',
+                    'Contraindicado no glaucoma de ângulo fechado.'
+                ]
+            },
+            {
+                id: 'atropina',
+                name: 'Atropina',
+                brand: 'Atropina (confirmar apresentação disponível no serviço)',
+                presentation: '0,5 mg/mL ou 1 mg/mL',
+                targets: 'Organofosforados / carbamatos (inseticidas)',
+                indication: 'Síndrome colinérgica: broncorreia, broncospasmo, bradicardia, sialorreia, miose.',
+                doseRule: '0,02–0,05 mg/kg I.V.; duplicar a dose a cada 5 min até secagem das secreções brônquicas.',
+                calc: (w) => [`Dose inicial: <strong>${fmt(0.02 * w, 2)}–${fmt(0.05 * w, 2)} mg</strong>`],
+                cautions: [
+                    'Objetivo terapêutico = secreções brônquicas secas (não a frequência cardíaca nem as pupilas).',
+                    'Descontaminação cutânea com EPI. Pralidoxima conforme CIAV.'
+                ]
+            },
+            {
+                id: 'hidroxocobalamina',
+                name: 'Hidroxocobalamina',
+                brand: 'Cyanokit®',
+                presentation: 'Frasco 5 g; reconstituir com 200 mL SF 0,9% (= 25 mg/mL)',
+                targets: 'Cianeto (inalação de fumos de incêndio)',
+                indication: 'Inalação de fumos com alteração do estado de consciência, instabilidade hemodinâmica ou acidose láctica marcada.',
+                doseRule: '70 mg/kg (máx. 5 g) I.V. em 15 min.',
+                calc: (w) => {
+                    const mg = Math.min(70 * w, 5000);
+                    return [`Dose: <strong>${fmt(mg, 0)} mg</strong> (= ${fmt(mg / 25, 0)} mL a 25 mg/mL) em 15 min`];
+                },
+                cautions: [
+                    'Colher análises ANTES (interfere com colorimetria). Pele e urina ficam vermelhas.',
+                    'Associar O2 a 100% (co-exposição a CO).'
+                ]
+            },
+            {
+                id: 'bicarbonato',
+                name: 'Bicarbonato de Sódio 8,4%',
+                brand: 'Bicarbonato de sódio 8,4% (1 mEq/mL)',
+                presentation: '1 mEq/mL',
+                targets: 'Antidepressivos tricíclicos e outros bloqueadores dos canais de sódio',
+                indication: 'QRS > 100 ms, arritmias ventriculares ou hipotensão.',
+                doseRule: '1–2 mEq/kg I.V. em bólus; repetir para pH 7,45–7,55. Em < 1 ano usar 4,2% (diluir 1:1).',
+                calc: (w) => [`Dose: <strong>${fmt(w, 1)}–${fmt(2 * w, 1)} mEq</strong> (= ${fmt(w, 1)}–${fmt(2 * w, 1)} mL a 8,4%)`],
+                cautions: [
+                    'Monitorização ECG contínua; vigiar potássio e sódio.',
+                    'Via venosa calibrosa (risco de necrose por extravasamento).'
+                ]
+            },
+            {
+                id: 'oxigenio',
+                name: 'Oxigénio 100%',
+                brand: '—',
+                presentation: 'Máscara de alto débito com reservatório',
+                targets: 'Monóxido de carbono (braseiras, esquentadores, incêndios)',
+                indication: 'Suspeita de intoxicação por CO — SpO2 normal NÃO exclui (medir COHb).',
+                doseRule: 'O2 a 100% (15 L/min com reservatório) o mais precocemente possível; considerar oxigenoterapia hiperbárica (contactar CIAV).',
+                calc: null,
+                cautions: ['Vigiar cefaleias, vómitos, alteração da consciência; ECG.']
+            }
+        ];
+
+        // Render one antidote card (compact version used inside the exposure evaluator)
+        function renderAntidoteCard(a, compact = false) {
+            const w = state.weightKg;
+            const doseLines = w && a.calc ? a.calc(w, getAgeYears()) : null;
+            return `
+                <div class="bg-white rounded-xl border border-emerald-200 p-3 space-y-2 text-xs">
+                    <div class="flex flex-wrap items-baseline justify-between gap-1">
+                        <span class="font-extrabold text-sm text-emerald-900"><i class="fa-solid fa-kit-medical mr-1 text-emerald-600"></i>${a.name}</span>
+                        <span class="text-[11px] text-slate-500">${a.brand} · ${a.presentation}</span>
+                    </div>
+                    ${compact ? '' : `<p class="text-slate-700"><strong>Tóxico:</strong> ${a.targets}</p>`}
+                    <p class="text-slate-700"><strong>Quando:</strong> ${a.indication}</p>
+                    <p class="text-slate-700"><strong>Dose:</strong> ${a.doseRule}</p>
+                    ${a.calc ? (doseLines
+                        ? `<div class="bg-emerald-50 border border-emerald-300 rounded-lg p-2 space-y-0.5 text-emerald-950"><span class="block text-[10px] font-extrabold uppercase text-emerald-800">Cálculo para ${fmt(w, 1)} kg</span>${doseLines.map(l => `<div>• ${l}</div>`).join('')}</div>`
+                        : `<div class="bg-slate-50 border border-dashed border-slate-300 rounded-lg p-2 text-slate-500">Insere o peso no topo para calcular a dose.</div>`) : ''}
+                    <ul class="space-y-0.5 text-amber-900">${a.cautions.map(c => `<li>⚠ ${c}</li>`).join('')}</ul>
+                </div>
+            `;
+        }
+
+        function renderAntidotes() {
+            const container = document.getElementById('antidotes-container');
+            if (!container) return;
+            const q = (document.getElementById('antidote-search').value || '').trim().toLowerCase();
+            const list = ANTIDOTES.filter(a => !q || `${a.name} ${a.brand} ${a.targets}`.toLowerCase().includes(q));
+            const openIds = new Set([...container.querySelectorAll('details[open]')].map(d => d.dataset.id));
+            container.innerHTML = list.length
+                ? list.map(a => `
+                    <details data-id="${a.id}" ${openIds.has(a.id) ? 'open' : ''} class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden group">
+                        <summary class="p-3.5 bg-slate-50 hover:bg-slate-100/80 cursor-pointer flex items-center justify-between gap-2 select-none">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">${a.targets}</span>
+                                <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-tight">${a.name}</h3>
+                            </div>
+                            <span class="w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition-transform"></i>
+                            </span>
+                        </summary>
+                        <div class="p-3 border-t border-slate-200">${renderAntidoteCard(a)}</div>
+                    </details>`).join('')
+                : `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-600">Antídoto não encontrado. Contacta o CIAV: <strong>800 250 250</strong> ou interno <strong>2030</strong>.</div>`;
+        }
+
+        // CIAV contact text used in all recommendations
+        const CIAV_TXT = 'CIAV (800 250 250 ou interno 2030)';
+
+        // Clock time (HH:MM) at a given number of hours after ingestion
+        function clockAt(ctx, hours) {
+            const d = new Date(ctx.ingestionTime.getTime() + hours * 3600000);
+            return d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // "às HH:MM (daqui a 1h20)" / "(já passou)" for a time point after ingestion
+        function dueText(ctx, hours) {
+            if (!ctx.ingestionTime) return `${hours}h após a ingestão (indicar a hora para calcular)`;
+            const diffMin = Math.round((hours - ctx.hoursSince) * 60);
+            const rel = diffMin > 0 ? `daqui a ${Math.floor(diffMin / 60)}h${String(diffMin % 60).padStart(2, '0')}` : 'já passou — colher agora';
+            return `às <strong>${clockAt(ctx, hours)}</strong> (${rel})`;
+        }
+
+        // Activated charcoal advice depending on time since ingestion (and age for paracetamol)
+        function charcoalAdvice(ctx, opts = {}) {
+            if (opts.under6Paracetamol) return 'Carvão ativado habitualmente NÃO indicado em < 6 anos com ingestão isolada de paracetamol (sobretudo xarope) — validar com CIAV.';
+            if (ctx.hoursSince !== null && ctx.hoursSince > 2) return `Janela para carvão ativado ultrapassada (${fmt(ctx.hoursSince, 1)}h desde a ingestão) — habitualmente não indicado.`;
+            return 'Carvão ativado 1 g/kg (máx. 50 g) se ingestão < 1–2h, criança alerta e via aérea protegida.';
+        }
+
+        // Standard result for when the weight or amount is missing
+        function missingData(ctx, what) {
+            return { severity: 'INDETERMINADO', dosePerKgText: ctx.amount ? `${fmt(ctx.amount)} ${ctx.unit}` : '—', ciavAdvice: `${what} Em caso de dúvida, contactar ${CIAV_TXT}.`, summary: 'Dados incompletos para calcular a dose por kg.', vigilance: ['Vigiar sinais vitais e estado de consciência.'], actions: ['Completar os dados em falta.'] };
+        }
+
+        // Each toxin: evaluate(ctx) with ctx = { amount, unit, route, weightKg, ageYears, hoursSince, ingestionTime, timeUnknown, isLiquid }
+        // needsAmount=false → evaluation shown even without quantity; concPresets → quick buttons for mL→mg conversion
         const TOXINS = [
             {
                 id: 'paracetamol',
                 name: 'Paracetamol',
                 category: 'Analgésico / Antipirético',
+                needsAmount: true,
+                concLabel: 'Concentração do xarope (mg/mL)',
+                concPresets: [24, 40],
                 thresholdLabel: 'Dose terapêutica máx. diária: 60–75 mg/kg/dia (máx. 4 g/dia). Limiar tóxico agudo único: ≥ 150 mg/kg (ou ≥ 200 mg/kg se < 6 anos).',
                 earlySymptoms: '0–24h: Frequentemente assintomático ou náuseas, vómitos, palidez, diaforese e mal-estar inespecífico.',
                 lateSymptoms: '24–72h+: Dor no hipocôndrio direito, elevação das transaminases (AST/ALT), icterícia, coagulopatia (INR ↑), hipoglicemia e encefalopatia hepática.',
                 nursingApproach: [
                     'Confirmar hora exata da ingestão e quantidade máxima possível (comprimidos em falta / volume do frasco).',
-                    'Carvão ativado (1 g/kg, máx. 50 g) apenas se dose tóxica (≥ 150 mg/kg), ingestão < 1–2h e via aérea protegida.',
-                    'Se dose tóxica: colher sangue às 4 horas pós-ingestão para paracetamol sérico (Nomograma de Rumack-Matthew), AST/ALT, INR e glicemia.'
+                    'Carvão ativado (1 g/kg, máx. 50 g) apenas se dose tóxica, ingestão < 1–2h e via aérea protegida; habitualmente não indicado em < 6 anos com ingestão isolada.',
+                    'Se dose tóxica: colher sangue às 4 horas pós-ingestão para paracetamol sérico (Nomograma de Rumack-Matthew), AST/ALT, INR e glicemia. Em < 6 anos com xarope, alguns protocolos aceitam colheita às 2–4h.'
                 ],
                 antidote: 'N-Acetilcisteína (NAC) I.V. — indicada se nível sérico acima da linha de tratamento no nomograma ou ingestão maciça.',
-                evaluate: (amount, unit, route, weightKg, ageVal, ageUnit) => {
-                    if (route !== 'oral') {
-                        return { severity: 'MODERADO', dosePerKgText: `${amount} ${unit} (${route})`, ciavAdvice: 'Via atípica. Contactar CIAV (800 250 250).', summary: 'Exposição não oral requer avaliação individualizada.', vigilance: ['Irritação local.'], actions: ['Lavar abundantemente com SF/água.'] };
+                antidoteIds: ['nac', 'carvao'],
+                antidoteGuidance: (sev, ctx) => {
+                    if (sev === 'GRAVE' && (ctx.timeUnknown || (ctx.hoursSince !== null && ctx.hoursSince >= 8))) {
+                        return { level: 'indicado', text: 'INICIAR N-ACETILCISTEÍNA JÁ (hora desconhecida ou ≥ 8h pós-ingestão), sem aguardar o resultado do paracetamol sérico — mediante prescrição médica.' };
                     }
-                    if (unit === 'ml') {
-                        return { severity: 'MODERADO', dosePerKgText: `${amount} mL (converter para mg)`, ciavAdvice: 'Introduz a quantidade em mg (24 mg/mL ou 40 mg/mL) para cálculo em mg/kg.', summary: 'Confirmar concentração do xarope para calcular mg/kg.', vigilance: ['Náuseas, vómitos nas primeiras 24h.'], actions: ['Converter mL em mg e recalcular.'] };
+                    return ({
+                        GRAVE: { level: 'indicado', text: `PREPARAR N-ACETILCISTEÍNA. Iniciar se paracetamol sérico às 4h acima da linha do nomograma${ctx.ingestionTime ? ` — idealmente antes das 8h pós-ingestão (até às <strong>${clockAt(ctx, 8)}</strong>)` : ''}.` },
+                        MODERADO: { level: 'considerar', text: 'NAC habitualmente não indicada para toma única abaixo do limiar. Reavaliar se tomas repetidas nas últimas 24h ou sintomas — validar com CIAV.' },
+                        LIGEIRO: { level: 'nao', text: 'Antídoto não indicado.' }
+                    }[sev] || { level: 'considerar', text: 'Completar dados para avaliar a indicação de NAC.' });
+                },
+                evaluate: (ctx) => {
+                    if (ctx.route !== 'oral') {
+                        return { severity: 'MODERADO', dosePerKgText: `Via ${ctx.route}`, ciavAdvice: `Via atípica. Contactar ${CIAV_TXT}.`, summary: 'Exposição não oral requer avaliação individualizada.', vigilance: ['Irritação local.'], actions: ['Lavar abundantemente com SF/água.'] };
                     }
-                    if (!weightKg) {
-                        return { severity: 'INDETERMINADO', dosePerKgText: `${amount} mg (falta peso)`, ciavAdvice: 'Insere o peso (kg) no topo.', summary: 'Sem o peso não é possível calcular mg/kg.', vigilance: ['Náuseas, vómitos.'], actions: ['Pesar a criança.'] };
-                    }
-                    const mgKg = amount / weightKg;
-                    const ageYears = ageVal !== null ? (ageUnit === 'meses' ? ageVal / 12 : ageVal) : null;
-                    const acuteToxicLimit = (ageYears !== null && ageYears < 6) ? 200 : 150;
+                    if (ctx.unit === 'ml') return missingData(ctx, 'Indica a concentração do xarope para converter mL em mg.');
+                    if (!ctx.weightKg) return missingData(ctx, 'Insere o peso (kg) no topo.');
+                    const mgKg = ctx.amount / ctx.weightKg;
+                    const under6 = ctx.ageYears !== null && ctx.ageYears < 6;
+                    const limit = under6 ? 200 : 150;
+                    const txt = `${fmt(mgKg, 1)} mg/kg`;
                     if (mgKg <= 75) {
-                        return { severity: 'LIGEIRO', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'Sem necessidade de contacto urgente com CIAV (dose terapêutica), salvo tomas repetidas nas últimas 24h.', summary: `Dose de ${mgKg.toFixed(1)} mg/kg: abaixo do limiar tóxico (${acuteToxicLimit} mg/kg).`, vigilance: ['Habitualmente assintomático.'], actions: ['Registar hora da toma para evitar repetição nas próximas 6–8h.'] };
-                    } else if (mgKg < acuteToxicLimit) {
-                        return { severity: 'MODERADO', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'Contactar CIAV (800 250 250) para validação, sobretudo se tomas repetidas.', summary: `Dose supraterapêutica (${mgKg.toFixed(1)} mg/kg), abaixo de ${acuteToxicLimit} mg/kg.`, vigilance: ['Náuseas, vómitos, dor epigástrica.'], actions: ['Confirmar outras tomas nas últimas 24h e validar com médico/CIAV.'] };
-                    } else {
-                        return { severity: 'GRAVE', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'CONTACTAR IMEDIATAMENTE O CIAV (800 250 250) — Dose potencialmente hepatotóxica!', summary: `Dose ≥ ${acuteToxicLimit} mg/kg (${mgKg.toFixed(1)} mg/kg): risco elevado de hepatotoxicidade.`, vigilance: ['Náuseas, vómitos, palidez (0–24h); subida de AST/ALT e INR (24–72h).'], actions: ['Carvão ativado se < 1–2h e alerta.', 'Colheita às 4h pós-ingestão e preparar N-Acetilcisteína.'] };
+                        return { severity: 'LIGEIRO', dosePerKgText: txt, ciavAdvice: 'Sem necessidade de contacto urgente com o CIAV (dose terapêutica), salvo tomas repetidas nas últimas 24h.', summary: `Dose de ${txt}: abaixo do limiar tóxico (${limit} mg/kg).`, vigilance: ['Habitualmente assintomático.'], actions: [ctx.ingestionTime ? `Próxima toma de paracetamol não antes das <strong>${clockAt(ctx, 6)}</strong> (6h após).` : 'Registar hora da toma para evitar repetição nas próximas 6–8h.'] };
                     }
+                    if (mgKg < limit) {
+                        return { severity: 'MODERADO', dosePerKgText: txt, ciavAdvice: `Contactar ${CIAV_TXT} para validação, sobretudo se tomas repetidas.`, summary: `Dose supraterapêutica (${txt}), abaixo de ${limit} mg/kg.`, vigilance: ['Náuseas, vómitos, dor epigástrica.'], actions: ['Confirmar outras tomas nas últimas 24h (> 75 mg/kg/24h repetido = risco) e validar com médico/CIAV.'] };
+                    }
+                    const collection = (ctx.timeUnknown || (ctx.hoursSince !== null && ctx.hoursSince >= 4))
+                        ? (ctx.timeUnknown || ctx.hoursSince >= 8 ? 'Colher JÁ: paracetamol sérico, AST/ALT, INR, glicemia e ionograma.' : 'Já passaram ≥ 4h: colher JÁ paracetamol sérico, AST/ALT, INR e glicemia.')
+                        : `Colheita de paracetamol sérico (4h) ${dueText(ctx, 4)}, com AST/ALT, INR e glicemia.`;
+                    return { severity: 'GRAVE', dosePerKgText: txt, ciavAdvice: `CONTACTAR IMEDIATAMENTE O ${CIAV_TXT} — dose potencialmente hepatotóxica!`, summary: `Dose ≥ ${limit} mg/kg (${txt}): risco elevado de hepatotoxicidade.`, vigilance: ['Náuseas, vómitos, palidez (0–24h); subida de AST/ALT e INR (24–72h).'], actions: [charcoalAdvice(ctx, { under6Paracetamol: under6 }), collection, 'Preparar N-acetilcisteína (ver abaixo).'] };
                 }
             },
             {
                 id: 'ibuprofeno',
                 name: 'Ibuprofeno (AINEs)',
                 category: 'Anti-inflamatório não esteroide',
+                needsAmount: true,
+                concLabel: 'Concentração da suspensão (mg/mL)',
+                concPresets: [20, 40],
                 thresholdLabel: '< 100 mg/kg: ligeiro. 100–400 mg/kg: moderado. > 400 mg/kg: grave.',
                 earlySymptoms: 'Náuseas, vómitos, dor epigástrica, sonolência, tonturas.',
                 lateSymptoms: 'Acidose metabólica, hipotensão, insuficiência renal aguda, coma.',
                 nursingApproach: ['Monitorizar sinais vitais.', 'Carvão ativado se < 1–2h e dose > 100–200 mg/kg.', 'Assegurar boa hidratação.'],
                 antidote: 'Sem antídoto específico. Tratamento de suporte.',
-                evaluate: (amount, unit, route, weightKg) => {
-                    if (route !== 'oral' || unit === 'ml' || !weightKg) {
-                        return { severity: 'INDETERMINADO', dosePerKgText: `${amount} ${unit}`, ciavAdvice: 'Insere peso (kg) e dose em mg por via oral.', summary: 'Dados incompletos para calcular mg/kg.', vigilance: ['Dor abdominal, vómitos.'], actions: ['Confirmar peso e dose em mg.'] };
-                    }
-                    const mgKg = amount / weightKg;
-                    if (mgKg < 100) return { severity: 'LIGEIRO', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'Não requer contacto urgente com CIAV (< 100 mg/kg).', summary: `Dose de ${mgKg.toFixed(1)} mg/kg: risco baixo.`, vigilance: ['Desconforto gástrico ligeiro.'], actions: ['Oferecer leite/alimento e vigiar.'] };
-                    if (mgKg <= 400) return { severity: 'MODERADO', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'Contactar CIAV (800 250 250) e vigiar 4–6h.', summary: `Dose entre 100–400 mg/kg (${mgKg.toFixed(1)} mg/kg).`, vigilance: ['Vómitos, sonolência, tonturas.'], actions: ['Monitorizar sinais vitais e hidratação.'] };
-                    return { severity: 'GRAVE', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'CONTACTAR IMEDIATAMENTE CIAV (800 250 250)!', summary: `Dose > 400 mg/kg (${mgKg.toFixed(1)} mg/kg): risco grave.`, vigilance: ['Depressão SNC, hipotensão, acidose.'], actions: ['Monitorização contínua, acesso venoso e gasimetria.'] };
+                antidoteIds: ['carvao'],
+                antidoteGuidance: () => ({ level: 'nao', text: 'Sem antídoto específico — tratamento de suporte. Carvão ativado apenas se < 1–2h e dose > 100–200 mg/kg.' }),
+                evaluate: (ctx) => {
+                    if (ctx.route !== 'oral') return missingData(ctx, 'Via não oral: avaliação individualizada.');
+                    if (ctx.unit === 'ml') return missingData(ctx, 'Indica a concentração da suspensão para converter mL em mg.');
+                    if (!ctx.weightKg) return missingData(ctx, 'Insere o peso (kg) no topo.');
+                    const mgKg = ctx.amount / ctx.weightKg;
+                    const txt = `${fmt(mgKg, 1)} mg/kg`;
+                    const obs = ctx.ingestionTime ? `Vigilância até às <strong>${clockAt(ctx, 6)}</strong> (4–6h pós-ingestão).` : 'Vigilância 4–6h pós-ingestão.';
+                    if (mgKg < 100) return { severity: 'LIGEIRO', dosePerKgText: txt, ciavAdvice: 'Não requer contacto urgente com o CIAV (< 100 mg/kg).', summary: `Dose de ${txt}: risco baixo.`, vigilance: ['Desconforto gástrico ligeiro.'], actions: ['Oferecer leite/alimento e vigiar.'] };
+                    if (mgKg <= 400) return { severity: 'MODERADO', dosePerKgText: txt, ciavAdvice: `Contactar ${CIAV_TXT} e vigiar 4–6h.`, summary: `Dose entre 100–400 mg/kg (${txt}).`, vigilance: ['Vómitos, sonolência, tonturas.'], actions: [charcoalAdvice(ctx), obs, 'Monitorizar sinais vitais e hidratação.'] };
+                    return { severity: 'GRAVE', dosePerKgText: txt, ciavAdvice: `CONTACTAR IMEDIATAMENTE O ${CIAV_TXT}!`, summary: `Dose > 400 mg/kg (${txt}): risco grave.`, vigilance: ['Depressão SNC, convulsões, hipotensão, acidose.'], actions: [charcoalAdvice(ctx), 'Monitorização contínua, acesso venoso, gasimetria e função renal.'] };
                 }
             },
             {
                 id: 'ferro',
                 name: 'Ferro Elementar (Suplementos)',
                 category: 'Suplementos Minerais',
-                thresholdLabel: '< 20 mg/kg: assintomático. 20–60 mg/kg: moderado. > 60 mg/kg: grave.',
+                needsAmount: true,
+                concLabel: 'Ferro ELEMENTAR por mL (ver rótulo)',
+                concPresets: [],
+                thresholdLabel: '< 20 mg/kg: assintomático. 20–60 mg/kg: moderado. > 60 mg/kg: grave. (Sempre em ferro ELEMENTAR.)',
                 earlySymptoms: 'Vómitos, diarreia, dor abdominal intensa.',
                 lateSymptoms: 'Choque, acidose metabólica grave, hepatotoxicidade.',
                 nursingApproach: ['Calcular em FERRO ELEMENTAR.', 'Não usar carvão ativado (não adsorve ferro).'],
                 antidote: 'Deferoxamina (Desferal®) I.V.',
-                evaluate: (amount, unit, route, weightKg) => {
-                    if (unit === 'ml' || !weightKg || route !== 'oral') return { severity: 'MODERADO', dosePerKgText: `${amount} ${unit}`, ciavAdvice: 'Contactar CIAV (800 250 250) para conversão em ferro elementar.', summary: 'Calcular dose em ferro elementar/kg.', vigilance: ['Vómitos e dor abdominal.'], actions: ['Verificar rótulo da embalagem.'] };
-                    const mgKg = amount / weightKg;
-                    if (mgKg < 20) return { severity: 'LIGEIRO', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'Sem toxicidade esperada (< 20 mg/kg ferro elementar).', summary: `Dose de ${mgKg.toFixed(1)} mg/kg.`, vigilance: ['Desconforto gástrico ligeiro.'], actions: ['Confirmar cálculo em ferro elementar.'] };
-                    if (mgKg <= 60) return { severity: 'MODERADO', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'Contactar CIAV (800 250 250) e vigiar 6h.', summary: `Dose de ${mgKg.toFixed(1)} mg/kg: toxicidade GI.`, vigilance: ['Vómitos repetidos e diarreia.'], actions: ['Não dar carvão ativado; vigiar hidratação.'] };
-                    return { severity: 'GRAVE', dosePerKgText: `${mgKg.toFixed(1)} mg/kg`, ciavAdvice: 'EMERGÊNCIA — Contactar imediatamente CIAV (800 250 250)!', summary: `Dose > 60 mg/kg (${mgKg.toFixed(1)} mg/kg).`, vigilance: ['Hematemese, hipotensão, letargia.'], actions: ['Acesso venoso, gasimetria, ferro sérico às 4h e Deferoxamina.'] };
+                antidoteIds: ['deferoxamina'],
+                antidoteGuidance: (sev) => ({
+                    GRAVE: { level: 'indicado', text: 'PREPARAR DEFEROXAMINA. Iniciar se ferro sérico > 500 mcg/dL ou sinais sistémicos (choque, acidose, letargia) — não aguardar o resultado se instável.' },
+                    MODERADO: { level: 'considerar', text: 'Colher ferro sérico às 4–6h. Deferoxamina se > 500 mcg/dL ou sinais sistémicos.' },
+                    LIGEIRO: { level: 'nao', text: 'Antídoto não indicado.' }
+                }[sev] || { level: 'considerar', text: 'Calcular a dose em ferro elementar para avaliar a indicação.' }),
+                evaluate: (ctx) => {
+                    if (ctx.route !== 'oral') return missingData(ctx, 'Via não oral: avaliação individualizada.');
+                    if (ctx.unit === 'ml') return missingData(ctx, 'Indica os mg de ferro ELEMENTAR por mL (rótulo).');
+                    if (!ctx.weightKg) return missingData(ctx, 'Insere o peso (kg) no topo.');
+                    const mgKg = ctx.amount / ctx.weightKg;
+                    const txt = `${fmt(mgKg, 1)} mg/kg`;
+                    const iron = ctx.hoursSince !== null && ctx.hoursSince >= 4 ? 'Colher ferro sérico JÁ (≥ 4h pós-ingestão).' : `Ferro sérico ${dueText(ctx, 4)}; repetir às 6h se necessário.`;
+                    if (mgKg < 20) return { severity: 'LIGEIRO', dosePerKgText: txt, ciavAdvice: 'Sem toxicidade esperada (< 20 mg/kg ferro elementar).', summary: `Dose de ${txt}.`, vigilance: ['Desconforto gástrico ligeiro.'], actions: ['Confirmar cálculo em ferro elementar.'] };
+                    if (mgKg <= 60) return { severity: 'MODERADO', dosePerKgText: txt, ciavAdvice: `Contactar ${CIAV_TXT} e vigiar 6h.`, summary: `Dose de ${txt}: toxicidade GI.`, vigilance: ['Vómitos repetidos e diarreia.'], actions: [iron, 'Não dar carvão ativado; vigiar hidratação.'] };
+                    return { severity: 'GRAVE', dosePerKgText: txt, ciavAdvice: `EMERGÊNCIA — contactar imediatamente o ${CIAV_TXT}!`, summary: `Dose > 60 mg/kg (${txt}).`, vigilance: ['Hematemese, hipotensão, letargia.'], actions: ['Acesso venoso, gasimetria.', iron, 'Preparar deferoxamina (ver abaixo).'] };
                 }
             },
             {
                 id: 'benzodiazepinas',
                 name: 'Benzodiazepinas (Diazepam, Lorazepam)',
                 category: 'Psicofármacos / Sedativos',
+                needsAmount: false,
+                concLabel: 'Concentração (mg/mL)',
+                concPresets: [],
                 thresholdLabel: 'Qualquer ingestão acidental em criança requer vigilância.',
                 earlySymptoms: 'Sonolência, ataxia, disartria, hipotonia.',
                 lateSymptoms: 'Letargia profunda, depressão respiratória.',
                 nursingApproach: ['Avaliar ABCDE e oximetria contínua.', 'Evitar carvão ativado se sonolência.'],
                 antidote: 'Flumazenilo (Anexate®) — uso restrito.',
-                evaluate: (amount, unit, route, weightKg) => {
-                    const doseText = weightKg && unit === 'mg' ? `${amount} mg (${(amount/weightKg).toFixed(2)} mg/kg)` : `${amount} ${unit}`;
-                    return { severity: 'MODERADO', dosePerKgText: doseText, ciavAdvice: 'Contactar CIAV (800 250 250) para validar vigilância.', summary: 'Risco de sedação e depressão respiratória.', vigilance: ['Sonolência, ataxia, queda de SpO2.'], actions: ['Monitorizar SpO2 e nível de consciência durante 4–6h.'] };
+                antidoteIds: ['flumazenilo'],
+                antidoteGuidance: () => ({ level: 'considerar', text: 'Na maioria dos casos: só suporte (via aérea, O2, vigilância). Flumazenilo apenas se depressão respiratória/coma por ingestão isolada, sem uso crónico de BZD nem epilepsia (decisão médica).' }),
+                evaluate: (ctx) => {
+                    const doseText = ctx.amount && ctx.weightKg && ctx.unit === 'mg' ? `${fmt(ctx.amount)} mg (${fmt(ctx.amount / ctx.weightKg, 2)} mg/kg)` : (ctx.amount ? `${fmt(ctx.amount)} ${ctx.unit}` : 'Quantidade desconhecida');
+                    return { severity: 'MODERADO', dosePerKgText: doseText, ciavAdvice: `Contactar ${CIAV_TXT} para validar vigilância.`, summary: 'Risco de sedação e depressão respiratória.', vigilance: ['Sonolência, ataxia, queda de SpO2.'], actions: [ctx.ingestionTime ? `Monitorizar SpO2 e consciência até pelo menos às <strong>${clockAt(ctx, 6)}</strong> (4–6h pós-ingestão).` : 'Monitorizar SpO2 e nível de consciência durante 4–6h.'] };
                 }
+            },
+            {
+                id: 'opioides',
+                name: 'Opioides (Codeína, Tramadol, Metadona, Buprenorfina)',
+                category: 'Analgésicos opioides',
+                needsAmount: false,
+                concLabel: 'Concentração (mg/mL)',
+                concPresets: [],
+                thresholdLabel: 'Qualquer ingestão em criança é potencialmente grave — 1 comprimido de metadona ou buprenorfina pode ser fatal numa criança pequena.',
+                earlySymptoms: 'Miose, sonolência, náuseas/vómitos, bradipneia.',
+                lateSymptoms: 'Apneia, hipoxemia, hipotensão, convulsões (tramadol), edema pulmonar. Efeito tardio/prolongado com formulações de libertação prolongada e metadona.',
+                nursingApproach: [
+                    'ABCDE; oximetria e frequência respiratória contínuas (capnografia se disponível).',
+                    'Naloxona preparada à cabeceira.',
+                    'Vigilância mínima 6h; 24h se metadona, buprenorfina ou libertação prolongada.'
+                ],
+                antidote: 'Naloxona I.V./I.M./I.O.',
+                antidoteIds: ['naloxona'],
+                antidoteGuidance: () => ({ level: 'considerar', text: 'Naloxona se depressão respiratória ou do estado de consciência (FR baixa, SpO2 a descer, miose). Ter a dose preparada.' }),
+                evaluate: (ctx) => {
+                    const doseText = ctx.amount && ctx.weightKg && ctx.unit === 'mg' ? `${fmt(ctx.amount)} mg (${fmt(ctx.amount / ctx.weightKg, 2)} mg/kg)` : (ctx.amount ? `${fmt(ctx.amount)} ${ctx.unit}` : 'Quantidade desconhecida');
+                    return { severity: 'MODERADO', dosePerKgText: doseText, ciavAdvice: `Contactar ${CIAV_TXT} — ingestão de opioide em criança requer sempre vigilância hospitalar.`, summary: 'Risco de depressão respiratória, possivelmente tardia.', vigilance: ['FR, SpO2, nível de consciência, pupilas.'], actions: [ctx.ingestionTime ? `Vigilância mínima até às <strong>${clockAt(ctx, 6)}</strong> (6h); até às <strong>${clockAt(ctx, 24)}</strong> se metadona/buprenorfina/libertação prolongada.` : 'Vigilância mínima 6h (24h se metadona/buprenorfina/libertação prolongada).', charcoalAdvice(ctx)] };
+                }
+            },
+            {
+                id: 'triciclicos',
+                name: 'Antidepressivos Tricíclicos (Amitriptilina, Clomipramina, Imipramina)',
+                category: 'Psicofármacos',
+                needsAmount: true,
+                concLabel: 'Concentração (mg/mL)',
+                concPresets: [],
+                thresholdLabel: '≥ 5 mg/kg: toxicidade possível. ≥ 10–15 mg/kg: toxicidade grave (arritmias, convulsões, coma).',
+                earlySymptoms: 'Taquicardia, midríase, pele seca e quente, retenção urinária, sonolência ou agitação.',
+                lateSymptoms: 'QRS > 100 ms, arritmias ventriculares, hipotensão, convulsões, coma. Deterioração rápida.',
+                nursingApproach: [
+                    'ECG de 12 derivações à chegada e monitorização cardíaca contínua ≥ 6h.',
+                    'Acesso venoso; vigiar consciência (risco de deterioração súbita).',
+                    'NÃO administrar flumazenilo.'
+                ],
+                antidote: 'Bicarbonato de sódio 8,4% se QRS alargado, arritmia ou hipotensão.',
+                antidoteIds: ['bicarbonato', 'carvao'],
+                antidoteGuidance: () => ({ level: 'considerar', text: 'Bicarbonato de sódio se QRS > 100 ms, arritmia ventricular ou hipotensão. Benzodiazepina para convulsões.' }),
+                evaluate: (ctx) => {
+                    if (ctx.unit === 'ml') return missingData(ctx, 'Indica a concentração para converter mL em mg.');
+                    if (!ctx.weightKg) return missingData(ctx, 'Insere o peso (kg) no topo.');
+                    const mgKg = ctx.amount / ctx.weightKg;
+                    const txt = `${fmt(mgKg, 1)} mg/kg`;
+                    const ecg = ctx.ingestionTime ? `ECG e monitorização contínua até pelo menos às <strong>${clockAt(ctx, 6)}</strong>.` : 'ECG e monitorização contínua ≥ 6h.';
+                    if (mgKg < 5) return { severity: 'MODERADO', dosePerKgText: txt, ciavAdvice: `Contactar ${CIAV_TXT} para validar vigilância.`, summary: `Dose de ${txt}: abaixo de 5 mg/kg, mas os tricíclicos são imprevisíveis em crianças.`, vigilance: ['Taquicardia, sonolência, alargamento do QRS.'], actions: [ecg] };
+                    return { severity: 'GRAVE', dosePerKgText: txt, ciavAdvice: `CONTACTAR IMEDIATAMENTE O ${CIAV_TXT}!`, summary: `Dose ≥ 5 mg/kg (${txt}): risco de cardiotoxicidade e convulsões.`, vigilance: ['QRS > 100 ms, arritmias, hipotensão, convulsões.'], actions: [ecg, charcoalAdvice(ctx), 'Acesso venoso e bicarbonato de sódio preparado.'] };
+                }
+            },
+            {
+                id: 'metoclopramida',
+                name: 'Metoclopramida (e outros neurolépticos)',
+                category: 'Antieméticos / Neurolépticos',
+                needsAmount: false,
+                concLabel: 'Concentração da solução oral (mg/mL)',
+                concPresets: [1],
+                thresholdLabel: 'Dose terapêutica 0,1–0,15 mg/kg/toma (máx. 0,5 mg/kg/dia). Contraindicada < 1 ano. Distonia pode ocorrer mesmo com dose terapêutica.',
+                earlySymptoms: 'Reação distónica aguda: crise oculogira, torcicolo, trismo, protrusão da língua; sonolência ou agitação.',
+                lateSymptoms: 'Raramente: síndrome neuroléptica maligna, metemoglobinemia (recém-nascidos).',
+                nursingApproach: ['Vigiar movimentos anómalos 6–12h.', 'Tranquilizar a família: a distonia é reversível com tratamento.'],
+                antidote: 'Biperideno (Akineton®) se reação distónica.',
+                antidoteIds: ['biperideno'],
+                antidoteGuidance: () => ({ level: 'considerar', text: 'Biperideno apenas se reação distónica / extrapiramidal.' }),
+                evaluate: (ctx) => {
+                    const hasDose = ctx.amount && ctx.weightKg && ctx.unit === 'mg';
+                    const mgKg = hasDose ? ctx.amount / ctx.weightKg : null;
+                    const txt = hasDose ? `${fmt(mgKg, 2)} mg/kg` : (ctx.amount ? `${fmt(ctx.amount)} ${ctx.unit}` : 'Quantidade desconhecida');
+                    const under1 = ctx.ageYears !== null && ctx.ageYears < 1;
+                    if (hasDose && mgKg <= 0.5 && !under1) return { severity: 'LIGEIRO', dosePerKgText: txt, ciavAdvice: 'Habitualmente sem necessidade de contacto urgente com o CIAV.', summary: `Dose de ${txt}: dentro do limite diário, mas pode causar distonia.`, vigilance: ['Movimentos anómalos, torcicolo, crise oculogira.'], actions: ['Vigiar 6h; biperideno se distonia.'] };
+                    return { severity: 'MODERADO', dosePerKgText: txt, ciavAdvice: `Contactar ${CIAV_TXT}${under1 ? ' — criança < 1 ano (contraindicada)' : ''}.`, summary: hasDose ? `Dose de ${txt}: acima de 0,5 mg/kg/dia.` : 'Dose não calculável — vigiar distonia.', vigilance: ['Distonia, sonolência, agitação.', ...(under1 ? ['Cianose / metemoglobinemia.'] : [])], actions: ['Vigiar 6–12h; biperideno se distonia.'] };
+                }
+            },
+            {
+                id: 'co',
+                name: 'Monóxido de Carbono',
+                category: 'Gases (braseiras, esquentadores, incêndios)',
+                needsAmount: false,
+                concLabel: '',
+                concPresets: [],
+                thresholdLabel: 'Gravidade pela clínica e pela COHb. SpO2 normal NÃO exclui intoxicação. Avaliar todos os expostos (família).',
+                earlySymptoms: 'Cefaleias, náuseas, vómitos, tonturas, sonolência (confundível com quadro viral).',
+                lateSymptoms: 'Síncope, convulsões, coma, isquemia miocárdica; sequelas neurológicas tardias.',
+                nursingApproach: ['O2 a 100% em máscara de alto débito com reservatório IMEDIATAMENTE.', 'Gasimetria com COHb; ECG.', 'Perguntar por outros expostos.'],
+                antidote: 'Oxigénio a 100% (considerar hiperbárica). Hidroxocobalamina se fumo de incêndio com suspeita de cianeto.',
+                antidoteIds: ['oxigenio', 'hidroxocobalamina'],
+                antidoteGuidance: () => ({ level: 'indicado', text: 'O2 a 100% JÁ. Se inalação de fumo de incêndio com alteração da consciência ou acidose láctica: considerar hidroxocobalamina.' }),
+                evaluate: () => ({ severity: 'GRAVE', dosePerKgText: 'Inalação', ciavAdvice: `Contactar ${CIAV_TXT} — avaliar indicação de oxigenoterapia hiperbárica.`, summary: 'Suspeita de intoxicação por monóxido de carbono.', vigilance: ['Cefaleias, vómitos, sonolência, síncope, convulsões.'], actions: ['O2 100% alto débito.', 'Gasimetria com COHb e lactato; ECG.'] })
+            },
+            {
+                id: 'organofosforados',
+                name: 'Inseticidas Organofosforados / Carbamatos',
+                category: 'Pesticidas',
+                needsAmount: false,
+                concLabel: '',
+                concPresets: [],
+                thresholdLabel: 'Qualquer exposição sintomática é potencialmente grave. Absorção oral, cutânea e inalatória.',
+                earlySymptoms: 'Síndrome colinérgica: sialorreia, broncorreia, lacrimejo, vómitos, diarreia, miose, bradicardia.',
+                lateSymptoms: 'Fasciculações, fraqueza muscular, insuficiência respiratória, convulsões, coma.',
+                nursingApproach: ['Profissionais com EPI (luvas, bata).', 'Retirar roupa e lavar a pele com água e sabão.', 'Aspirar secreções; O2; acesso venoso.'],
+                antidote: 'Atropina (pralidoxima conforme CIAV).',
+                antidoteIds: ['atropina'],
+                antidoteGuidance: () => ({ level: 'considerar', text: 'Atropina se sinais muscarínicos (broncorreia, broncospasmo, bradicardia). Pralidoxima conforme CIAV.' }),
+                evaluate: () => ({ severity: 'GRAVE', dosePerKgText: 'Exposição a pesticida', ciavAdvice: `CONTACTAR IMEDIATAMENTE O ${CIAV_TXT} com o nome do produto (rótulo).`, summary: 'Risco de síndrome colinérgica e insuficiência respiratória.', vigilance: ['Secreções, FC, SpO2, pupilas, força muscular.'], actions: ['Descontaminação com EPI.', 'Via aérea, aspiração e O2.'] })
             },
             {
                 id: 'lixivia',
                 name: 'Lixívia Doméstica / Cáusticos',
                 category: 'Produtos Domésticos',
+                needsAmount: false,
+                concLabel: '',
+                concPresets: [],
                 thresholdLabel: 'Lixívia doméstica (< 5%): irritante ligeiro. Concentrados (> 10%) ou inalação: grave.',
                 earlySymptoms: 'Sialorreia, odinofagia, vómitos, tosse.',
                 lateSymptoms: 'Disfagia, estridor, lesão esofágica ou pneumonite.',
                 nursingApproach: ['NUNCA induzir vómito nem dar carvão ativado.', 'Não neutralizar.'],
                 antidote: 'Sem antídoto. Suporte e proteção da mucosa.',
-                evaluate: (amount, unit, route) => {
-                    if (route === 'inalacao') return { severity: 'GRAVE', dosePerKgText: 'Via Inalatória', ciavAdvice: 'CONTACTAR CIAV (800 250 250) — Risco respiratório!', summary: 'Inalação de vapores irritantes.', vigilance: ['Tosse, pieira, estridor, hipoxemia.'], actions: ['O2 suplementar e monitorização respiratória.'] };
-                    if (route === 'ocular' || route === 'cutanea') return { severity: 'MODERADO', dosePerKgText: `Via ${route}`, ciavAdvice: 'Lavar 15–20 min e contactar CIAV (800 250 250).', summary: 'Contacto direto requer irrigação imediata.', vigilance: ['Dor ocular, hiperemia, eritema.'], actions: ['Irrigar abundantemente com SF 0,9% durante 15–20 min.'] };
-                    return { severity: 'MODERADO', dosePerKgText: `Via Oral (${amount} ${unit})`, ciavAdvice: 'Contactar CIAV (800 250 250) confirmando rótulo.', summary: 'Excluir sinais de alarme orofaríngeos/esofágicos.', vigilance: ['Sialorreia, recusa alimentar, estridor.'], actions: ['Não induzir vómito; manter dieta zero até avaliação médica.'] };
+                antidoteIds: [],
+                antidoteGuidance: () => ({ level: 'nao', text: 'Sem antídoto. Não neutralizar, não induzir vómito, não dar carvão ativado.' }),
+                evaluate: (ctx) => {
+                    if (ctx.route === 'inalacao') return { severity: 'GRAVE', dosePerKgText: 'Via Inalatória', ciavAdvice: `CONTACTAR ${CIAV_TXT} — risco respiratório!`, summary: 'Inalação de vapores irritantes.', vigilance: ['Tosse, pieira, estridor, hipoxemia.'], actions: ['O2 suplementar e monitorização respiratória.'] };
+                    if (ctx.route === 'ocular' || ctx.route === 'cutanea') return { severity: 'MODERADO', dosePerKgText: `Via ${ctx.route}`, ciavAdvice: `Lavar 15–20 min e contactar ${CIAV_TXT}.`, summary: 'Contacto direto requer irrigação imediata.', vigilance: ['Dor ocular, hiperemia, eritema.'], actions: ['Irrigar abundantemente com SF 0,9% durante 15–20 min.'] };
+                    return { severity: 'MODERADO', dosePerKgText: ctx.amount ? `Via Oral (${fmt(ctx.amount)} ${ctx.unit})` : 'Via Oral', ciavAdvice: `Contactar ${CIAV_TXT} confirmando o rótulo.`, summary: 'Excluir sinais de alarme orofaríngeos/esofágicos.', vigilance: ['Sialorreia, recusa alimentar, estridor.'], actions: ['Não induzir vómito; manter dieta zero até avaliação médica.'] };
                 }
             }
         ];
@@ -476,7 +1023,9 @@
             routeFilter: 'ALL',
             expandedMeds: {},
             prescribedDoses: {},
-            ciav: { toxinId: 'paracetamol', amount: '', unit: 'mg', route: 'oral' }
+            ciav: { toxinId: 'paracetamol', amount: '', unit: 'mg', route: 'oral', conc: '', time: '', timeUnknown: false },
+            demo: false,
+            prescribedUnits: {}
         };
 
         function switchMainTab(tab) {
@@ -515,9 +1064,12 @@
             validatePatientSafety();
             renderMeds();
             renderCiavEvaluation();
+            renderToxins();
+            renderAntidotes();
         }
 
         function clearPatientData() {
+            if (state.demo) { state.demo = false; updateDemoBanner(); }
             document.getElementById('patient-weight').value = '';
             document.getElementById('patient-age').value = '';
             state.weightKg = null;
@@ -526,6 +1078,8 @@
             document.getElementById('patient-alert').classList.add('hidden');
             renderMeds();
             renderCiavEvaluation();
+            renderToxins();
+            renderAntidotes();
         }
 
         function validatePatientSafety() {
@@ -557,6 +1111,12 @@
         function toggleMedCard(id) {
             state.expandedMeds[id] = !state.expandedMeds[id];
             renderMeds();
+        }
+
+        // Unit chosen for the prescribed dose (mg, mcg, g or UI)
+        function handlePrescribedUnitChange(medId, value) {
+            state.prescribedUnits[medId] = value;
+            handlePrescribedDoseChange(medId, state.prescribedDoses[medId] || '');
         }
 
         function handlePrescribedDoseChange(medId, value) {
@@ -631,11 +1191,13 @@
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                                     <div class="sm:col-span-6">
-                                        <label for="prescribed-${med.id}" class="block text-[11px] font-extrabold text-clinical-950 mb-1">Dose Prescrita pelo Médico (mg)</label>
-                                        <div class="relative">
+                                        <label for="prescribed-${med.id}" class="block text-[11px] font-extrabold text-clinical-950 mb-1">Dose Prescrita pelo Médico</label>
+                                        <div class="flex gap-1.5">
                                             <input type="number" id="prescribed-${med.id}" step="any" min="0" value="${prescribedVal}" placeholder="Ex: 100" oninput="handlePrescribedDoseChange('${med.id}', this.value)"
-                                                class="w-full pl-3 pr-11 py-2.5 bg-white border-2 border-clinical-600 rounded-xl text-base font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-clinical-700">
-                                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-clinical-800">mg</span>
+                                                class="w-full pl-3 py-2.5 bg-white border-2 border-clinical-600 rounded-xl text-base font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-clinical-700">
+                                            <select onchange="handlePrescribedUnitChange('${med.id}', this.value)" class="bg-white border-2 border-clinical-600 rounded-xl px-2 text-sm font-extrabold text-clinical-900 focus:outline-none focus:ring-2 focus:ring-clinical-700">
+                                                ${['mg', 'mcg', 'g', 'UI'].map(u => `<option value="${u}" ${getPrescribedUnit(med) === u ? 'selected' : ''}>${u}</option>`).join('')}
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="sm:col-span-6 text-[11px] text-clinical-900 bg-white/80 p-2.5 rounded-xl border border-clinical-200">
@@ -688,30 +1250,61 @@
             }).join('');
         }
 
+        // Default unit: UI if the presentation is in UI/mL, otherwise mg
+        function getPrescribedUnit(med) {
+            return state.prescribedUnits[med.id] || (med.baseUnit === 'UI' ? 'UI' : 'mg');
+        }
+
         function buildPreparationOutputHtml(med) {
             const rawVal = state.prescribedDoses[med.id];
-            const doseMg = rawVal && parseFloat(rawVal) > 0 ? parseFloat(rawVal) : null;
+            const dose = rawVal && parseFloat(rawVal) > 0 ? parseFloat(rawVal) : null;
+            const unit = getPrescribedUnit(med);
+            const concText = med.concentrationMgMl ? `${fmt(med.concentrationMgMl, 3)} mg/mL` : med.concentrationUiMl ? `${fmt(med.concentrationUiMl, 0)} UI/mL` : '';
 
-            if (!doseMg) {
+            if (!dose) {
                 return `
                     <div class="bg-white/70 border border-dashed border-clinical-300 rounded-xl p-3 text-xs text-clinical-800 flex items-center gap-2">
                         <i class="fa-solid fa-arrow-up text-clinical-600"></i>
-                        <span>Preenche a <strong>dose prescrita (mg)</strong> acima para veres o volume exato a aspirar${med.concentrationMgMl ? ` (${med.concentrationMgMl} mg/ml)` : ''}, diluição e tempo de administração.</span>
+                        <span>Preenche a <strong>dose prescrita</strong> acima para veres o volume exato a aspirar${concText ? ` (${concText})` : ''}, diluição e tempo de administração.</span>
                     </div>
                 `;
             }
 
-            const hasNumericConc = !!med.concentrationMgMl;
-            const volumeMl = hasNumericConc ? (doseMg / med.concentrationMgMl) : null;
-            const evalData = med.adminHelper.evaluatePrescription(doseMg, state.weightKg);
-            const mgPerKgText = state.weightKg ? `${(doseMg / state.weightKg).toFixed(2).replace(/\.00$/, '')} mg/kg` : null;
+            // Convert the prescribed dose to the presentation's base unit (mg or UI)
+            const isMass = unit !== 'UI';
+            const doseBase = isMass ? dose * { mg: 1, mcg: 0.001, g: 1000 }[unit] : dose;
+            const unitMismatch = (isMass && med.baseUnit === 'UI') || (!isMass && med.baseUnit === 'mg' && med.concentrationMgMl);
+            const conc = med.baseUnit === 'UI' ? med.concentrationUiMl : med.concentrationMgMl;
+            const hasNumericConc = !!conc && !unitMismatch;
+            const volumeMl = hasNumericConc ? doseBase / conc : null;
+            const evalData = med.adminHelper.evaluatePrescription(doseBase, state.weightKg);
+            const mgPerKgText = state.weightKg ? `${fmt(dose / state.weightKg, 3)} ${unit}/kg` : null;
+
+            // Maximum dose checks (columns I and J of the sheet, in base unit)
+            const maxAlerts = [];
+            if (!unitMismatch) {
+                if (med.maxPerKg && state.weightKg && doseBase / state.weightKg > med.maxPerKg) {
+                    maxAlerts.push(`${fmt(doseBase / state.weightKg, 3)} ${med.baseUnit}/kg excede a dose máxima de ${fmt(med.maxPerKg, 3)} ${med.baseUnit}/kg (máx. para ${fmt(state.weightKg, 1)} kg: ${fmt(med.maxPerKg * state.weightKg, 2)} ${med.baseUnit}).`);
+                }
+                if (med.maxAbs && doseBase > med.maxAbs) {
+                    maxAlerts.push(`${fmt(doseBase, 2)} ${med.baseUnit} excede a dose máxima absoluta de ${fmt(med.maxAbs, 2)} ${med.baseUnit}.`);
+                }
+            }
+            const maxInfo = med.maxPerKg && !state.weightKg ? 'Insere o peso no topo para verificar a dose máxima por kg.' : null;
+            const volumeLabel = unitMismatch ? 'Unidade incompatível com a apresentação' : hasNumericConc ? `${fmt(volumeMl, 2)} mL` : 'Ver reconstituição';
 
             return `
                 <div class="space-y-2.5 pt-1">
+                    ${maxAlerts.length ? `
+                        <div class="bg-red-600 text-white p-3 rounded-xl text-xs flex items-start gap-2 shadow">
+                            <i class="fa-solid fa-hand mt-0.5 text-base shrink-0"></i>
+                            <div><strong class="block font-extrabold uppercase">Dose acima do máximo — confirmar com o médico antes de preparar</strong>${maxAlerts.map(m => `<span class="block">${m}</span>`).join('')}</div>
+                        </div>` : ''}
+                    ${maxInfo ? `<div class="bg-amber-50 border border-amber-300 text-amber-900 p-2 rounded-xl text-xs"><i class="fa-solid fa-scale-balanced mr-1"></i>${maxInfo}</div>` : ''}
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div class="bg-clinical-700 text-white p-3 rounded-xl shadow-inner">
                             <span class="block text-[10px] font-bold uppercase text-clinical-200">1. Volume a Aspirar</span>
-                            <span class="text-lg sm:text-xl font-extrabold">${hasNumericConc ? `${volumeMl.toFixed(2).replace(/\.00$/, '')} ml` : 'Ver reconstituição'}</span>
+                            <span class="${unitMismatch ? 'text-sm' : 'text-lg sm:text-xl'} font-extrabold">${volumeLabel}</span>
                             <span class="block text-[10px] text-clinical-200 mt-0.5">${med.presentation}</span>
                         </div>
                         <div class="bg-white p-3 rounded-xl border border-clinical-200">
@@ -735,37 +1328,110 @@
             `;
         }
 
+        // Read evaluator inputs into state, update the concentration field and re-render
         function handleCiavInputChange() {
+            const prevToxin = state.ciav.toxinId;
             state.ciav.toxinId = document.getElementById('ciav-toxin-select').value;
             state.ciav.amount = document.getElementById('ciav-amount').value;
             state.ciav.unit = document.getElementById('ciav-unit').value;
             state.ciav.route = document.getElementById('ciav-route').value;
+            if (prevToxin !== state.ciav.toxinId) document.getElementById('ciav-conc').value = '';
+            state.ciav.conc = document.getElementById('ciav-conc').value;
+            state.ciav.time = document.getElementById('ciav-time').value;
+            state.ciav.timeUnknown = document.getElementById('ciav-time-unknown').checked;
+            document.getElementById('ciav-time').disabled = state.ciav.timeUnknown;
+            updateConcentrationField();
             renderCiavEvaluation();
         }
 
-        function loadParacetamolExample() {
-            document.getElementById('patient-weight').value = '25';
-            document.getElementById('patient-age').value = '7';
-            document.getElementById('patient-age-unit').value = 'anos';
-            document.getElementById('ciav-toxin-select').value = 'paracetamol';
-            document.getElementById('ciav-amount').value = '750';
-            document.getElementById('ciav-unit').value = 'mg';
-            document.getElementById('ciav-route').value = 'oral';
-            state.ciav = { toxinId: 'paracetamol', amount: '750', unit: 'mg', route: 'oral' };
+        // Show the mL→mg concentration field (with quick presets) only when the unit is mL
+        function updateConcentrationField() {
+            const toxin = TOXINS.find(t => t.id === state.ciav.toxinId) || TOXINS[0];
+            const wrap = document.getElementById('ciav-conc-wrap');
+            const show = state.ciav.unit === 'ml' && toxin.concLabel;
+            wrap.classList.toggle('hidden', !show);
+            if (!show) return;
+            document.getElementById('ciav-conc-label').textContent = toxin.concLabel;
+            document.getElementById('ciav-conc-presets').innerHTML = (toxin.concPresets || []).map(v =>
+                `<button type="button" onclick="document.getElementById('ciav-conc').value='${v}'; handleCiavInputChange();" class="text-[11px] font-bold px-2 py-2 rounded-xl border ${String(v) === state.ciav.conc ? 'bg-red-600 text-white border-red-600' : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'}">${fmt(v)}</button>`
+            ).join('');
+        }
+
+        // Fill the time of ingestion with the current time
+        function setIngestionNow() {
+            const now = new Date();
+            document.getElementById('ciav-time').value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            document.getElementById('ciav-time-unknown').checked = false;
+            handleCiavInputChange();
+        }
+
+        // Build the evaluation context: mL→mg conversion, age in years and time since ingestion
+        function buildCiavContext() {
+            const c = state.ciav;
+            let amount = c.amount && parseFloat(c.amount) > 0 ? parseFloat(c.amount) : null;
+            let unit = c.unit;
+            let conversionNote = null;
+            const conc = c.conc && parseFloat(c.conc) > 0 ? parseFloat(c.conc) : null;
+            if (amount && unit === 'ml' && conc) {
+                conversionNote = `${fmt(amount)} mL × ${fmt(conc)} mg/mL = <strong>${fmt(amount * conc, 1)} mg</strong>`;
+                amount = amount * conc;
+                unit = 'mg';
+            }
+            let ingestionTime = null, hoursSince = null;
+            if (c.time && !c.timeUnknown) {
+                const [h, m] = c.time.split(':').map(Number);
+                const now = new Date();
+                ingestionTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m);
+                if (ingestionTime > now) ingestionTime.setDate(ingestionTime.getDate() - 1);
+                hoursSince = (now - ingestionTime) / 3600000;
+            }
+            return { amount, unit, route: c.route, weightKg: state.weightKg, ageYears: getAgeYears(), ingestionTime, hoursSince, timeUnknown: !!c.timeUnknown, conversionNote };
+        }
+
+        // Demo mode: fills fictitious data for training and shows a persistent warning banner
+        function toggleDemoMode() {
+            state.demo = !state.demo;
+            if (state.demo) {
+                document.getElementById('patient-weight').value = '25';
+                document.getElementById('patient-age').value = '7';
+                document.getElementById('patient-age-unit').value = 'anos';
+                document.getElementById('ciav-toxin-select').value = 'paracetamol';
+                document.getElementById('ciav-amount').value = '5000';
+                document.getElementById('ciav-unit').value = 'mg';
+                document.getElementById('ciav-route').value = 'oral';
+                const t = new Date(Date.now() - 90 * 60000);
+                document.getElementById('ciav-time').value = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
+                document.getElementById('ciav-time-unknown').checked = false;
+            } else {
+                ['patient-weight', 'patient-age', 'ciav-amount', 'ciav-time', 'ciav-conc'].forEach(id => document.getElementById(id).value = '');
+            }
+            updateDemoBanner();
+            handleCiavInputChange();
             handlePatientChange();
+        }
+
+        function updateDemoBanner() {
+            document.getElementById('demo-banner').classList.toggle('hidden', !state.demo);
+            document.getElementById('demo-btn-label').textContent = state.demo ? 'Sair da demonstração' : 'Modo demonstração';
         }
 
         function renderCiavEvaluation() {
             const container = document.getElementById('ciav-evaluation-result');
             const toxin = TOXINS.find(t => t.id === state.ciav.toxinId) || TOXINS[0];
-            const amountVal = state.ciav.amount && parseFloat(state.ciav.amount) > 0 ? parseFloat(state.ciav.amount) : null;
+            const ctx = buildCiavContext();
 
-            if (!amountVal && state.ciav.route === 'oral') {
+            if (!ctx.amount && toxin.needsAmount && state.ciav.route === 'oral') {
                 container.innerHTML = `<div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-3.5 text-xs text-slate-600"><span>Introduz a <strong>quantidade ingerida/exposta</strong> (e o peso da criança no topo) para avaliar o grau de gravidade.</span></div>`;
                 return;
             }
 
-            const result = toxin.evaluate(amountVal || 0, state.ciav.unit, state.ciav.route, state.weightKg, state.ageValue, state.ageUnit);
+            const result = toxin.evaluate(ctx);
+            const timeBanner = ctx.timeUnknown
+                ? `<div class="p-2.5 rounded-xl bg-red-100 border border-red-300 text-red-900 font-semibold"><i class="fa-solid fa-clock mr-1"></i>Hora da ingestão desconhecida — assumir o pior cenário.</div>`
+                : ctx.ingestionTime
+                    ? `<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800"><i class="fa-solid fa-clock text-clinical-600 mr-1"></i>Ingestão às <strong>${clockAt(ctx, 0)}</strong> — há <strong>${Math.floor(ctx.hoursSince)}h${String(Math.round((ctx.hoursSince % 1) * 60)).padStart(2, '0')}</strong>.</div>`
+                    : `<div class="p-2.5 rounded-xl bg-slate-100 border border-dashed border-slate-300 text-slate-600"><i class="fa-solid fa-clock mr-1"></i>Indica a hora da ingestão para calcular colheitas, janela do carvão e tempo de vigilância.</div>`;
+            const convBanner = ctx.conversionNote ? `<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800"><i class="fa-solid fa-calculator text-clinical-600 mr-1"></i>Conversão: ${ctx.conversionNote}</div>` : '';
             const badgeStyles = {
                 'LIGEIRO': { wrapper: 'bg-emerald-50 border-2 border-emerald-400', header: 'bg-emerald-600 text-white', icon: 'fa-circle-check', label: 'GRAU LIGEIRO / SEM TOXICIDADE AGUDA ESPERADA' },
                 'MODERADO': { wrapper: 'bg-amber-50 border-2 border-amber-400', header: 'bg-amber-500 text-slate-950', icon: 'fa-triangle-exclamation', label: 'GRAU MODERADO / VIGILÂNCIA CLÍNICA' },
@@ -782,6 +1448,8 @@
                     </div>
                     <div class="p-3.5 space-y-3 text-xs">
                         <p class="font-bold text-slate-900 text-xs sm:text-sm leading-snug">${result.summary}</p>
+                        ${convBanner}
+                        ${timeBanner}
                         <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-2">
                             <div class="flex items-start gap-2">
                                 <i class="fa-solid fa-phone-volume mt-0.5 ${result.severity === 'GRAVE' ? 'text-red-600' : result.severity === 'LIGEIRO' ? 'text-emerald-600' : 'text-amber-600'}"></i>
@@ -790,7 +1458,7 @@
                                     <span class="font-semibold text-slate-800">${result.ciavAdvice}</span>
                                 </div>
                             </div>
-                            ${result.severity !== 'LIGEIRO' ? `<a href="tel:800250250" class="bg-red-600 hover:bg-red-700 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-lg shrink-0">Ligar CIAV</a>` : ''}
+                            ${result.severity !== 'LIGEIRO' ? `<div class="flex flex-col gap-1 shrink-0"><a href="tel:800250250" class="bg-red-600 hover:bg-red-700 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-lg text-center">800 250 250</a><a href="tel:2030" class="bg-red-800 hover:bg-red-900 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-lg text-center">Interno 2030</a></div>` : ''}
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div class="bg-white/90 p-2.5 rounded-xl border border-slate-200">
@@ -802,7 +1470,40 @@
                                 <ul class="space-y-1 text-slate-800">${result.actions.map(a => `<li>• ${a}</li>`).join('')}</ul>
                             </div>
                         </div>
+                        ${buildAntidoteSuggestionHtml(toxin, result.severity, ctx)}
                     </div>
+                </div>
+            `;
+        }
+
+        // Antidote suggestion block shown inside the exposure evaluation
+        function buildAntidoteSuggestionHtml(toxin, severity, ctx = {}) {
+            if (!toxin.antidoteGuidance) return '';
+            const g = toxin.antidoteGuidance(severity, ctx);
+            const styles = {
+                indicado: { box: 'bg-red-600 text-white', icon: 'fa-bell', label: 'Antídoto — preparar / indicado' },
+                considerar: { box: 'bg-amber-100 text-amber-950 border border-amber-300', icon: 'fa-scale-balanced', label: 'Antídoto — considerar (decisão médica)' },
+                nao: { box: 'bg-slate-100 text-slate-800 border border-slate-300', icon: 'fa-circle-minus', label: 'Antídoto — não indicado de momento' }
+            };
+            const s = styles[g.level] || styles.considerar;
+            const cards = (toxin.antidoteIds || [])
+                .map(id => ANTIDOTES.find(a => a.id === id))
+                .filter(Boolean)
+                // When the antidote isn't indicated, keep it collapsed so it doesn't distract
+                .map(a => g.level === 'nao'
+                    ? `<details class="text-xs"><summary class="cursor-pointer font-bold text-slate-600">Ver ${a.name} (referência)</summary><div class="mt-1.5">${renderAntidoteCard(a, true)}</div></details>`
+                    : renderAntidoteCard(a, true))
+                .join('');
+            return `
+                <div class="space-y-2">
+                    <div class="${s.box} rounded-xl p-2.5 flex items-start gap-2">
+                        <i class="fa-solid ${s.icon} mt-0.5"></i>
+                        <div>
+                            <span class="font-extrabold uppercase text-[10px] block opacity-90">${s.label}</span>
+                            <span class="font-semibold">${g.text}</span>
+                        </div>
+                    </div>
+                    ${cards}
                 </div>
             `;
         }
@@ -811,14 +1512,15 @@
             const container = document.getElementById('toxins-container');
             const query = document.getElementById('toxin-search').value.trim().toLowerCase();
             const filtered = TOXINS.filter(t => !query || t.name.toLowerCase().includes(query) || t.category.toLowerCase().includes(query));
+            const openIds = new Set([...container.querySelectorAll('details[open]')].map(d => d.dataset.id));
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200"><p class="text-sm font-bold text-slate-700">Agente não encontrado</p><p class="text-xs text-slate-500 mt-1">Contacta diretamente o CIAV: <strong>800 250 250</strong>.</p></div>`;
+                container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-slate-200"><p class="text-sm font-bold text-slate-700">Agente não encontrado</p><p class="text-xs text-slate-500 mt-1">Contacta diretamente o CIAV: <strong>800 250 250</strong> ou interno <strong>2030</strong>.</p></div>`;
                 return;
             }
 
             container.innerHTML = filtered.map(toxin => `
-                <details class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden group">
+                <details data-id="${toxin.id}" ${openIds.has(toxin.id) ? 'open' : ''} class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden group">
                     <summary class="p-3.5 bg-slate-50 hover:bg-slate-100/80 cursor-pointer flex items-center justify-between gap-2 select-none">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-red-600">${toxin.category}</span>
@@ -854,15 +1556,23 @@
                                 <span>${toxin.antidote}</span>
                             </div>
                         </div>
+                        ${(toxin.antidoteIds || []).map(id => ANTIDOTES.find(a => a.id === id)).filter(Boolean).map(a => renderAntidoteCard(a, true)).join('')}
                     </div>
                 </details>
             `).join('');
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('ciav-toxin-select').innerHTML = TOXINS.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
             loadMedicationsFromGoogleSheets();
             renderCiavEvaluation();
             renderToxins();
+            renderAntidotes();
+            renderValidationLine();
+            // Offline support (works when served over https or localhost, not when opened as a local file)
+            if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            }
         });
     </script>
 </body>
