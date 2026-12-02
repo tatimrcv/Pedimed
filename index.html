@@ -122,6 +122,7 @@
                             class="bg-slate-100 border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-clinical-600">
                             <option value="anos">Anos</option>
                             <option value="meses">Meses</option>
+                            <option value="dias">Dias</option>
                         </select>
                     </div>
                 </div>
@@ -556,6 +557,7 @@
         // Child's age in years from the patient fields (null if not filled)
         function getAgeYears() {
             if (state.ageValue === null) return null;
+            if (state.ageUnit === 'dias') return state.ageValue / 365;
             return state.ageUnit === 'meses' ? state.ageValue / 12 : state.ageValue;
         }
 
@@ -1222,7 +1224,7 @@
             const alertText = document.getElementById('patient-alert-text');
             let warnings = [];
             if (state.weightKg && state.weightKg > 80) warnings.push(`Peso introduzido (${state.weightKg} kg) elevado para pediatria: verificar tetos máximos de adulto.`);
-            if (state.ageValue !== null && state.ageUnit === 'meses' && state.ageValue < 1) warnings.push('Recém-nascido (< 1 mês): verificar protocolos específicos de neonatologia.');
+            if (state.ageValue !== null && ((state.ageUnit === 'meses' && state.ageValue < 1) || (state.ageUnit === 'dias' && state.ageValue <= 28))) warnings.push('Recém-nascido (≤ 28 dias): verificar protocolos específicos de neonatologia.');
             if (state.ageValue !== null && state.ageUnit === 'meses' && state.ageValue <= 12 && state.weightKg && state.weightKg > 18) warnings.push(`Atenção: Peso (${state.weightKg} kg) aparentemente elevado para ${state.ageValue} meses.`);
 
             if (warnings.length > 0) {
