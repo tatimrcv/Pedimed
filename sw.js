@@ -1,6 +1,6 @@
 // PediMed service worker — keeps the app usable without internet
 // Bump CACHE_VERSION whenever index.html changes so phones get the new version
-const CACHE_VERSION = 'pedimed-v2.1.0';
+const CACHE_VERSION = 'pedimed-v2.3.0';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 // Pre-cache the app files on install

@@ -294,6 +294,8 @@
     <footer class="max-w-4xl w-full mx-auto px-3 sm:px-6 pt-6 mt-auto">
         <div class="border-t border-slate-200 pt-3 text-center text-[11px] text-slate-500">
             <p id="validation-line" class="mb-1.5"></p>
+            <p class="mb-1"><i class="fa-solid fa-user-nurse mr-1"></i>App desenvolvida por <strong>Tatiana Valador</strong>.</p>
+            <p class="mb-2"><i class="fa-solid fa-envelope mr-1"></i>Dúvidas, esclarecimentos ou sugestões: <a href="mailto:27876@hds.min-saude.pt?subject=PediMed%20%E2%80%94%20d%C3%BAvida%20%2F%20sugest%C3%A3o" class="underline font-semibold text-clinical-700">27876@hds.min-saude.pt</a></p>
             <details class="text-left bg-white border border-slate-200 rounded-xl p-3 mb-2">
                 <summary class="cursor-pointer font-bold text-slate-700 text-center"><i class="fa-solid fa-book mr-1"></i>Fontes e referências</summary>
                 <div id="sources-list" class="mt-2 space-y-1"></div>
@@ -317,8 +319,7 @@
             rch_para: { label: 'Royal Children\'s Hospital Melbourne — Paracetamol poisoning (Clinical Practice Guideline)', url: 'https://www.rch.org.au/clinicalguide/guideline_index/Paracetamol_poisoning/' },
             pch_para: { label: 'Perth Children\'s Hospital — Poisoning: Paracetamol (ED Guideline)', url: 'https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Poisoning-Paracetamol' },
             rch_tox: { label: 'Royal Children\'s Hospital Melbourne — Poisonings: approach to acute complications', url: 'https://www.rch.org.au/clinicalguide/guideline_index/Poisonings_-_Approach_to_acute_complications/' },
-            ciav: { label: 'CIAV — Centro de Informação Antivenenos (INEM)', url: 'https://www.inem.pt/category/servicos/centro-de-informacao-antivenenos/' },
-            medup: { label: 'Guia de preparação e administração do serviço (folha MedUP)', url: '' }
+            ciav: { label: 'CIAV — Centro de Informação Antivenenos (INEM)', url: 'https://www.inem.pt/category/servicos/centro-de-informacao-antivenenos/' }
         };
 
         // Small "Fonte:" line with links for a list of source keys
@@ -328,7 +329,7 @@
         }
 
         // ===== Traceability — fill in after the content is validated (pharmacy / service director) =====
-        const APP_VERSION = '2.1.0';
+        const APP_VERSION = '2.3.0';
         const VALIDATED_BY = '';      // e.g. 'Enf.ª Chefe X / Serviços Farmacêuticos'
         const VALIDATION_DATE = '';   // e.g. '2026-12-01'
         const NEXT_REVIEW_DATE = '';  // e.g. '2027-12-01'
@@ -429,10 +430,13 @@
 
         // Sheet columns: A nome | B marca | C concentração | D reconstituição | E diluição | F tempo | G estabilidade | H observações
         //   I dose máx./kg | J dose máx. absoluta | K conc. final (mg/mL) | L tempo de perfusão (min) | M unidade de perfusão contínua
-        //   N acesso venoso | O incompatibilidades | P vigilância/efeitos | Q fonte | R validação
+        //   N acesso venoso | O incompatibilidades | P vigilância/efeitos | Q fonte | R validação | S dose mín./kg | T nome (verificação)
         function mapSheetRowToMedication(row, index) {
             const [nome, marca, concentracao, reconstituicao, diluicao, tempoAdmin, estabilidade, observacoes, doseMaxKg, doseMaxAbs,
-                   concFinal, infusionMin, continuousUnit, access, incompat, vigilance, fonte, validacao] = row.map(cell => cell ? escapeHtml(cell) : cell);
+                   concFinal, infusionMin, continuousUnit, access, incompat, vigilance, fonte, validacao, doseMinKg, nomeCheck] = row.map(cell => cell ? escapeHtml(cell) : cell);
+            // Safety: if column T exists and does not match column A, the row was misaligned (e.g. partial sort) → block it
+            const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+            const dataError = !!(nomeCheck && norm(nomeCheck) !== norm(nome));
             const id = `med-${index}-${(nome || '').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
             const brandList = marca ? marca.split('/').map(b => b.trim()).filter(Boolean) : ['Genérico'];
             const concMgMl = extractConcentrationMgMl(concentracao);
@@ -454,11 +458,13 @@
                 concentrationMgMl: concMgMl,
                 concentrationUiMl: concUiMl,
                 baseUnit,
+                dataError,
+                minPerKg: parseNumberCell(doseMinKg),
                 maxPerKg: parseNumberCell(doseMaxKg),
                 maxAbs: parseNumberCell(doseMaxAbs),
                 concFinal: parseNumberCell(concFinal),
                 infusionMin: parseNumberCell(infusionMin),
-                continuousUnit: (continuousUnit || '').trim(),
+
                 access: access || '',
                 incompat: incompat || '',
                 vigilanceText: vigilance || '',
@@ -480,7 +486,7 @@
                     'Monitorizar sinais vitais e reações de hipersensibilidade durante a administração.'
                 ],
                 adminHelper: {
-                    referenceNote: `Apresentação: ${concentracao || '—'}${concMgMl ? ` (${fmt(concMgMl, 3)} mg/mL)` : concUiMl ? ` (${fmt(concUiMl, 0)} UI/mL)` : ''}.${parseNumberCell(doseMaxKg) ? ` Dose máx.: ${fmt(parseNumberCell(doseMaxKg), 3)} ${baseUnit}/kg.` : ''}${parseNumberCell(doseMaxAbs) ? ` Máx. absoluto: ${fmt(parseNumberCell(doseMaxAbs), 3)} ${baseUnit}.` : ''} Validar dose prescrita pelo médico.`,
+                    referenceNote: `Apresentação: ${concentracao || '—'}${concMgMl ? ` (${fmt(concMgMl, 3)} mg/mL)` : concUiMl ? ` (${fmt(concUiMl, 0)} UI/mL)` : ''}.${parseNumberCell(doseMinKg) || parseNumberCell(doseMaxKg) ? ` Dose recomendada: ${parseNumberCell(doseMinKg) ? fmt(parseNumberCell(doseMinKg), 3) : '—'} a ${parseNumberCell(doseMaxKg) ? fmt(parseNumberCell(doseMaxKg), 3) : '—'} ${baseUnit}/kg/toma.` : ''}${parseNumberCell(doseMaxAbs) ? ` Máx. absoluto: ${fmt(parseNumberCell(doseMaxAbs), 3)} ${baseUnit}.` : ''} Validar dose prescrita pelo médico.`,
                     evaluatePrescription: () => ({
                         dilutionText: diluicao || 'Conforme protocolo do serviço',
                         timeText: tempoAdmin || 'Conforme protocolo',
@@ -1290,8 +1296,8 @@
                 container.innerHTML = `
                     <div class="bg-amber-50 rounded-2xl p-6 text-center border border-amber-300">
                         <i class="fa-solid fa-prescription-bottle-medical text-3xl text-amber-500 mb-2"></i>
-                        <p class="text-sm font-bold text-amber-900">Não disponível — enviar email para <a href="mailto:${MAINTAINER_EMAIL}?subject=${encodeURIComponent('PediMed — pedido de novo medicamento: ' + query)}" class="underline">${MAINTAINER_EMAIL}</a></p>
-                        <p class="text-xs text-amber-900 mt-1">"${escapeHtml(query)}" ainda não está na base de dados da app.</p>
+                        <p class="text-sm font-bold text-amber-900">Medicamento não disponível</p>
+                        <p class="text-xs text-amber-900 mt-1">"${escapeHtml(query)}" ainda não está na app. Para sugerir que seja acrescentado, envie um email para <a href="mailto:${MAINTAINER_EMAIL}?subject=${encodeURIComponent('PediMed — sugestão de novo medicamento: ' + query)}" class="underline font-bold">${MAINTAINER_EMAIL}</a>.</p>
                         <p class="text-[11px] text-amber-800 mt-1">Até lá, consulta o RCM no Infomed ou a Farmácia.</p>
                     </div>
                 `;
@@ -1315,7 +1321,6 @@
                                 <div class="flex flex-wrap gap-1">
                                     ${/cvc|central/i.test(med.access) ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200"><i class="fa-solid fa-circle-nodes mr-0.5"></i>CVC</span>' : ''}
                                     ${/grande calibre|bom calibre/i.test(med.access) ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">Veia de grande calibre</span>' : ''}
-                                    ${med.continuousUnit ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-200">Perfusão contínua</span>' : ''}
                                     ${med.validation ? '' : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">Por validar</span>'}
                                 </div>
                             </div>
@@ -1331,7 +1336,12 @@
                         ` : ''}
                     </div>
 
-                    ${isExpanded ? `
+                    ${isExpanded && med.dataError ? `
+                        <div class="border-t border-red-300 p-4 bg-red-50 text-red-900 text-sm space-y-1">
+                            <p class="font-extrabold uppercase"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Dados deste medicamento desalinhados na base de dados — NÃO USAR</p>
+                            <p class="text-xs">A coluna de verificação não corresponde ao nome do medicamento (a folha foi provavelmente ordenada só em parte). Consultar o RCM/Farmácia e avisar <a class="underline font-bold" href="mailto:27876@hds.min-saude.pt">27876@hds.min-saude.pt</a>.</p>
+                        </div>` : ''}
+                    ${isExpanded && !med.dataError ? `
                         <div class="border-t border-slate-200 p-4 space-y-4 bg-slate-50/40 details-enter">
                             <div class="bg-clinical-50 border-2 border-clinical-400 rounded-xl p-3.5 shadow-sm space-y-3">
                                 <div>
@@ -1359,12 +1369,11 @@
                                 <div id="prep-output-${med.id}">${buildPreparationOutputHtml(med)}</div>
                                 <div class="text-[11px] bg-white border border-clinical-200 rounded-xl p-2.5 text-slate-700">
                                     <span class="font-extrabold text-clinical-900"><i class="fa-solid fa-book mr-1"></i>Fonte da informação de administração:</span>
-                                    ${linkify(med.source) || 'Guia de preparação do serviço (MedUP)'}
+                                    ${linkify(med.source) || `RCM do medicamento — <a href="${SOURCES.infomed.url}" target="_blank" rel="noopener" class="underline text-clinical-700">Infomed (Infarmed)</a>`}
                                     <span class="block mt-0.5 ${med.validation ? 'text-emerald-700' : 'text-red-700 font-semibold'}">${med.validation ? 'Validado: ' + med.validation : 'Ainda não validado pela Farmácia / Direção do serviço.'}</span>
                                 </div>
                             </div>
 
-                            ${med.continuousUnit ? `<div id="cont-${med.id}">${buildContinuousHtml(med)}</div>` : ''}
                             ${medSection(med, 'admin', 'Administração e acesso venoso', 'fa-droplet', `
                                 ${med.access ? `<p class="p-2 rounded-lg ${/cvc|central/i.test(med.access) ? 'bg-violet-50 border border-violet-200 text-violet-900' : 'bg-slate-50 border border-slate-200'}"><i class="fa-solid fa-circle-nodes mr-1"></i><strong>Acesso venoso:</strong> ${med.access}</p>` : ''}
                                 <p><strong>Reconstituição:</strong> ${med.reconstitution}</p>
@@ -1380,7 +1389,7 @@
                                 <ul class="space-y-1 text-slate-700">${med.sideEffects.map(se => `<li>• ${se}</li>`).join('')}</ul>
                             `)}
                             ${medSection(med, 'src', 'Fonte e validação', 'fa-book', `
-                                <p><strong>Fonte:</strong> ${linkify(med.source) || 'Guia do serviço (MedUP)'}</p>
+                                <p><strong>Fonte:</strong> ${linkify(med.source) || 'RCM do medicamento — Infomed (Infarmed)'}</p>
                                 <p class="${med.validation ? 'text-emerald-700' : 'text-red-700 font-semibold'}"><strong>Validação:</strong> ${med.validation || 'Por validar pela Farmácia / Direção do serviço'}</p>
                             `)}
                         </div>
@@ -1464,56 +1473,6 @@
                 </div>`;
         }
 
-        // Continuous infusion calculator: dose rate (e.g. mcg/kg/min) + prepared solution → mL/h
-        function buildContinuousHtml(med) {
-            const c = state.cont[med.id] || {};
-            const unit = med.continuousUnit;
-            const w = state.weightKg;
-            const rate = parseFloat(c.rate), mg = parseFloat(c.mg), ml = parseFloat(c.ml);
-            const m = unit.match(/(mcg|mg|ui)\s*\/\s*kg\s*\/\s*(min|h)/i);
-            let result = '';
-            if (!m) {
-                result = `<p class="text-xs text-slate-500">Unidade "${unit}" não reconhecida (usar ex.: mcg/kg/min, mg/kg/h).</p>`;
-            } else if (!w) {
-                result = `<p class="text-xs text-amber-800">Insere o peso no topo para calcular os mL/h.</p>`;
-            } else if (rate > 0 && mg > 0 && ml > 0) {
-                const perHour = rate * w * (m[2].toLowerCase() === 'min' ? 60 : 1);              // unit/h
-                const mgPerHour = m[1].toLowerCase() === 'mcg' ? perHour / 1000 : perHour;       // mg/h (or UI/h)
-                const conc = mg / ml;
-                const mlh = mgPerHour / conc;
-                result = `
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <div class="bg-clinical-700 text-white p-3 rounded-xl"><span class="block text-[10px] uppercase text-clinical-200">Ritmo na seringa infusora</span><span class="text-xl font-extrabold">${fmt(mlh, 2)} mL/h</span></div>
-                        <div class="bg-white p-3 rounded-xl border border-clinical-200"><span class="block text-[10px] uppercase text-slate-400">Concentração preparada</span><strong>${fmt(conc, 3)} ${m[1].toLowerCase() === 'ui' ? 'UI' : 'mg'}/mL</strong><span class="block text-[10px] text-slate-500">1 mL/h = ${fmt(conc * (m[1].toLowerCase() === 'mcg' ? 1000 : 1) / w / (m[2].toLowerCase() === 'min' ? 60 : 1), 3)} ${unit}</span></div>
-                    </div>`;
-            } else {
-                result = `<p class="text-xs text-slate-500">Preenche a dose prescrita e a solução preparada.</p>`;
-            }
-            const inp = (field, ph, val) => `<input type="number" step="any" min="0" value="${val ?? ''}" placeholder="${ph}" oninput="handleContinuousChange('${med.id}', '${field}', this.value)" class="w-full px-2.5 py-2 bg-white border border-sky-400 rounded-xl text-sm font-bold">`;
-            return `
-                <div class="bg-sky-50 border-2 border-sky-300 rounded-xl p-3.5 space-y-2.5">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900"><i class="fa-solid fa-gauge-high mr-1"></i>Perfusão contínua — cálculo de mL/h</span>
-                    <div class="grid grid-cols-3 gap-2 text-[11px] font-bold text-sky-950">
-                        <label>Dose prescrita (${unit})${inp('rate', 'ex: 0,1', c.rate)}</label>
-                        <label>Fármaco na seringa (mg)${inp('mg', 'ex: 3', c.mg)}</label>
-                        <label>Volume final (mL)${inp('ml', 'ex: 50', c.ml)}</label>
-                    </div>
-                    <div id="cont-out-${med.id}">${result}</div>
-                    <p class="text-[11px] text-sky-950"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Linha/lúmen dedicado. <strong>Não fazer flush nem bólus na linha</strong> de fármacos vasoativos/perfusão contínua. Preparação conforme prescrição/protocolo do serviço.</p>
-                </div>`;
-        }
-
-        function handleContinuousChange(medId, field, value) {
-            state.cont[medId] = { ...(state.cont[medId] || {}), [field]: value };
-            const med = MEDICATIONS.find(m => m.id === medId);
-            const box = document.getElementById(`cont-out-${medId}`);
-            if (med && box) {
-                const tmp = document.createElement('div');
-                tmp.innerHTML = buildContinuousHtml(med);
-                box.innerHTML = tmp.querySelector(`#cont-out-${medId}`).innerHTML;
-            }
-        }
-
         function toggleShowAll() {
             state.showAllMeds = !state.showAllMeds;
             renderMeds();
@@ -1551,16 +1510,20 @@
 
             // Maximum dose checks (columns I and J of the sheet, in base unit)
             const maxAlerts = [];
+            let minAlert = null;
             if (!unitMismatch) {
                 if (med.maxPerKg && state.weightKg && doseBase / state.weightKg > med.maxPerKg) {
                     maxAlerts.push(`${fmt(doseBase / state.weightKg, 3)} ${med.baseUnit}/kg excede a dose máxima de ${fmt(med.maxPerKg, 3)} ${med.baseUnit}/kg (máx. para ${fmt(state.weightKg, 1)} kg: ${fmt(med.maxPerKg * state.weightKg, 2)} ${med.baseUnit}).`);
+                }
+                if (med.minPerKg && state.weightKg && doseBase / state.weightKg < med.minPerKg) {
+                    minAlert = `${fmt(doseBase / state.weightKg, 3)} ${med.baseUnit}/kg é inferior à dose mínima recomendada de ${fmt(med.minPerKg, 3)} ${med.baseUnit}/kg (para ${fmt(state.weightKg, 1)} kg: ${fmt(med.minPerKg * state.weightKg, 2)} ${med.baseUnit}).`;
                 }
                 if (med.maxAbs && doseBase > med.maxAbs) {
                     maxAlerts.push(`${fmt(doseBase, 2)} ${med.baseUnit} excede a dose máxima absoluta de ${fmt(med.maxAbs, 2)} ${med.baseUnit}.`);
                 }
             }
-            const maxInfo = med.maxPerKg && !state.weightKg ? 'Insere o peso no topo para verificar a dose máxima por kg.'
-                : (!med.maxPerKg && !med.maxAbs ? 'Dose máxima não configurada para este medicamento — sem verificação automática.' : null);
+            const maxInfo = (med.maxPerKg || med.minPerKg) && !state.weightKg ? 'Insere o peso no topo para verificar se a dose está dentro do intervalo recomendado.'
+                : (!med.maxPerKg && !med.maxAbs && !med.minPerKg ? 'Intervalo de dose não configurado para este medicamento — sem verificação automática.' : null);
             const volumeLabel = unitMismatch ? 'Unidade incompatível com a apresentação' : hasNumericConc ? `${fmt(volumeMl, 2)} mL` : 'Ver reconstituição';
 
             return `
@@ -1568,7 +1531,12 @@
                     ${maxAlerts.length ? `
                         <div class="bg-red-600 text-white p-3 rounded-xl text-xs flex items-start gap-2 shadow">
                             <i class="fa-solid fa-hand mt-0.5 text-base shrink-0"></i>
-                            <div><strong class="block font-extrabold uppercase">Dose prescrita superior à dose máxima indicada — NÃO preparar sem confirmar com o médico</strong>${maxAlerts.map(m => `<span class="block">${m}</span>`).join('')}</div>
+                            <div><strong class="block font-extrabold uppercase">Dose prescrita superior à dose máxima recomendada — NÃO preparar sem confirmar com o médico</strong>${maxAlerts.map(m => `<span class="block">${m}</span>`).join('')}<span class="block mt-0.5">A decisão é médica; este alerta serve apenas para confirmar que não há erro de prescrição.</span></div>
+                        </div>` : ''}
+                    ${minAlert ? `
+                        <div class="bg-amber-400 text-slate-950 p-3 rounded-xl text-xs flex items-start gap-2 shadow">
+                            <i class="fa-solid fa-arrow-down mt-0.5 text-base shrink-0"></i>
+                            <div><strong class="block font-extrabold uppercase">Dose prescrita inferior à dose recomendada — confirmar com o médico</strong><span class="block">${minAlert}</span><span class="block mt-0.5">A decisão é médica; este alerta serve apenas para confirmar que não há erro de prescrição.</span></div>
                         </div>` : ''}
                     ${maxInfo ? `<div class="bg-amber-50 border border-amber-300 text-amber-900 p-2 rounded-xl text-xs"><i class="fa-solid fa-scale-balanced mr-1"></i>${maxInfo}</div>` : ''}
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
