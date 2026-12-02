@@ -139,7 +139,7 @@
             <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 space-y-3">
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                    <input type="text" id="med-search" placeholder="Pesquisar medicamento ou marca (ex: Adenosina, Levetiracetam)..." oninput="renderMeds()"
+                    <input type="text" id="med-search" placeholder="Pesquisar princípio ativo (ex: adenosina, levetiracetam)..." oninput="renderMeds()"
                         class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-clinical-600 focus:bg-white">
                     <button type="button" id="clear-med-search" onclick="document.getElementById('med-search').value=''; renderMeds();" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
                         <i class="fa-solid fa-xmark"></i>
@@ -165,14 +165,6 @@
             </div>
             <p id="sync-status" class="text-[11px] px-1 text-slate-400"></p>
             <div id="meds-container" class="space-y-3.5"></div>
-            <details class="bg-white rounded-2xl border border-slate-200 text-xs">
-                <summary class="px-3.5 py-2.5 cursor-pointer font-bold text-slate-600"><i class="fa-solid fa-gear mr-1.5"></i>Definições do serviço</summary>
-                <div class="px-3.5 pb-3.5 space-y-2">
-                    <label for="ext-volume" class="block font-semibold text-slate-700">Volume do prolongamento habitual da seringa infusora (mL)</label>
-                    <input type="number" id="ext-volume" step="0.1" min="0" placeholder="Ver embalagem do prolongamento" oninput="saveExtensionVolume(this.value)" class="w-48 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold">
-                    <p class="text-slate-500">Usado no alerta de pequenos volumes para calcular quanto fármaco fica retido na linha. Fica guardado neste dispositivo.</p>
-                </div>
-            </details>
         </div>
 
         <div id="view-ciav" class="hidden space-y-4">
@@ -330,7 +322,7 @@
         }
 
         // ===== Traceability — fill in after the content is validated (pharmacy / service director) =====
-        const APP_VERSION = '2.3.0';
+        const APP_VERSION = '2.4.0';
         const VALIDATED_BY = '';      // e.g. 'Enf.ª Chefe X / Serviços Farmacêuticos'
         const VALIDATION_DATE = '';   // e.g. '2026-12-01'
         const NEXT_REVIEW_DATE = '';  // e.g. '2027-12-01'
@@ -1321,7 +1313,6 @@
                                 <p class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-vial text-clinical-600 mr-1"></i>${med.presentation}</p>
                                 <p class="text-[11px] text-slate-500 leading-relaxed"><span class="font-semibold text-slate-600">Marcas:</span> ${med.brandNames.join(', ')}</p>
                                 <div class="flex flex-wrap gap-1">
-                                    ${/cvc|central/i.test(med.access) ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200"><i class="fa-solid fa-circle-nodes mr-0.5"></i>CVC</span>' : ''}
                                     ${/grande calibre|bom calibre/i.test(med.access) ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">Veia de grande calibre</span>' : ''}
                                     ${med.validation ? '' : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">Por validar</span>'}
                                 </div>
@@ -1377,7 +1368,7 @@
                             </div>
 
                             ${medSection(med, 'admin', 'Administração e acesso venoso', 'fa-droplet', `
-                                ${med.access ? `<p class="p-2 rounded-lg ${/cvc|central/i.test(med.access) ? 'bg-violet-50 border border-violet-200 text-violet-900' : 'bg-slate-50 border border-slate-200'}"><i class="fa-solid fa-circle-nodes mr-1"></i><strong>Acesso venoso:</strong> ${med.access}</p>` : ''}
+                                ${med.access ? `<p class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>Acesso venoso:</strong> ${med.access.replace(/\bCVC\b/g, 'cateter venoso central')}</p>` : ''}
                                 <p><strong>Reconstituição:</strong> ${med.reconstitution}</p>
                                 ${med.dilutionAndAdmin.map(item => `<p><strong>Diluição (${item.via}):</strong> ${item.text}</p>${item.warning ? `<p class="font-bold text-red-700 bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-lg"><i class="fa-solid fa-clock mr-1"></i>${item.warning}</p>` : ''}`).join('')}
                                 <p><strong>Estabilidade:</strong> ${med.stability.map(st => st.text).join(' ')}</p>
@@ -1465,7 +1456,7 @@
         function smallVolumeAlert(med, volMl, concMgMl, drawnOnly = false) {
             const ext = getExtensionVolume();
             const retained = ext ? (concMgMl ? `Com um prolongamento de ${fmt(ext, 1)} mL ficam retidos ~${fmt(ext * concMgMl, 2)} mg (${fmt(ext / volMl * 100, 0)}% da dose) se não houver lavagem.` : `O prolongamento (${fmt(ext, 1)} mL) pode reter uma parte importante da dose.`)
-                                  : 'Confirmar o volume do prolongamento na embalagem (Definições, no fim da lista).';
+                                  : 'Confirmar o volume do prolongamento na respetiva embalagem.';
             return `
                 <div class="bg-orange-50 border-2 border-orange-400 text-orange-950 p-3 rounded-xl text-xs space-y-1">
                     <p class="font-extrabold uppercase"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${drawnOnly ? `Volume a aspirar muito pequeno (${fmt(volMl, 2)} mL)` : `Pequeno volume (${fmt(volMl, 1)} mL) — atenção ao prolongamento`}</p>
@@ -1817,7 +1808,6 @@
             renderValidationLine();
             // App name, saved settings and sources list
             document.getElementById('app-name').textContent = APP_NAME;
-            const ext = getExtensionVolume(); if (ext) document.getElementById('ext-volume').value = ext;
             document.getElementById('sources-list').innerHTML = Object.values(SOURCES).map(s => `<p>• ${s.url ? `<a href="${s.url}" target="_blank" rel="noopener" class="underline text-clinical-700">${s.label}</a>` : s.label}</p>`).join('')
                 + '<p class="mt-2 text-slate-500">Conteúdo de apoio elaborado com ajuda de IA (Claude) a partir destas fontes. Não substitui o RCM nem a validação pela Farmácia e Direção do serviço.</p>';
             // Offline support (works when served over https or localhost, not when opened as a local file)
